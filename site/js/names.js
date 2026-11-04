@@ -3,12 +3,12 @@
 import { Role } from "./causal.js";
 
 export const CHARACTER = {
-  [Role.TREATMENT]: "Suspect",
-  [Role.OUTCOME]: "Effect",
+  [Role.TREATMENT]: "Treatment",
+  [Role.OUTCOME]: "Outcome",
   [Role.CONFOUNDER]: "Confounder",
   [Role.MEDIATOR]: "Mediator",
-  [Role.COLLIDER]: "Bouncer",
-  [Role.INSTRUMENT]: "Only moves the cause",
-  [Role.PRECISION]: "Also moves the effect",
-  [Role.UNRELATED]: "Not involved",
+  [Role.COLLIDER]: "Collider",
+  [Role.INSTRUMENT]: "Instrument",
+  [Role.PRECISION]: "Noise",
+  [Role.UNRELATED]: "Bystander",
 };
