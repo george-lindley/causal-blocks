@@ -48,7 +48,7 @@ function draw() {
   const result = $("taste-result");
   if (solved) {
     result.className = "taste-result won";
-    result.innerHTML = `<img src="https://play.causalblocks.com/img/cast/confounder.svg" alt="">Fake link! Hot weather was behind both. Meet Confounder.`;
+    result.innerHTML = `<img src="https://play.causalblocks.com/img/cast/confounder.svg" alt="">Fake link! Hot weather was behind both. Meet Mr Confounder.`;
   } else if (has(edges, "ice", "sharks") || has(edges, "sharks", "ice")) {
     result.className = "taste-result nope";
     result.textContent = "That's the newspaper's guess. Can a cone make a shark bite?";
