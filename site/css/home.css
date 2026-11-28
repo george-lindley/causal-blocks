@@ -2,7 +2,8 @@
 .wrap > section { margin-block: 28px; }
 .wrap h2 { margin: 0 0 10px; font: 800 clamp(26px, 3.2vw, 34px)/1.1 var(--font-display); }
 
-/* Hero: the lineup wall at full size, the line and one button. */
+/* Hero: the Suspect and the Effect together (the rest of the family is further down), the line with Mr Confounder's
+   shadow lurking beside it, and one button. */
 .hero { display: grid; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
 .hero-lineup {
   display: flex; justify-content: center; align-items: flex-end;
@@ -11,8 +12,12 @@
   /* The family photo: a soft backdrop, and a floor to stand on. */
   background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#eef6fd, #f6f8fa);
 }
-.hero-lineup img { display: block; width: 100%; max-width: 1120px; height: auto; margin-bottom: 4px; }
+.hero-lineup { gap: clamp(8px, 3vw, 40px); }
+.hero-lineup img { display: block; width: clamp(120px, 18vw, 220px); height: auto; margin-bottom: 4px; }
 .hero-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 24px clamp(18px, 4vw, 48px) 26px; }
+.hero-text h1 { flex: 1 1 320px; }
+.hero-shadow { width: clamp(72px, 9vw, 110px); height: auto; opacity: 0.9; }
+@media (max-width: 640px) { .hero-shadow { display: none; } }
 .hero h1 { margin: 0; font: 800 clamp(30px, 4.4vw, 52px)/1.05 var(--font-display); }
 .hero h1 span { display: block; color: var(--accent); }
 .big-button {
