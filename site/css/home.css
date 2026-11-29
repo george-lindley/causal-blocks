@@ -96,11 +96,9 @@
 .kids-text p:not(.kids-kicker) { margin: 0 0 20px; font-size: 19px; max-width: 46ch; }
 .kids-button { background: var(--role-treatment); color: var(--ink); }
 .kids-button:hover { background: var(--ink); color: #fff; }
-.kids-cast { display: flex; justify-content: center; align-items: flex-end; min-width: 0; }
-.kids-cast img { width: clamp(90px, 13vw, 160px); height: auto; }
-.kids-cast .k1 { transform: rotate(-8deg) translateY(10px); }
-.kids-cast .k2 { width: clamp(100px, 15vw, 180px); margin-inline: -10px; }
-.kids-cast .k3 { transform: rotate(8deg) translateY(10px); }
+/* The kids' own first puzzle, in the kids' game's ink: Biscuit and the post. */
+.kids-cast { display: flex; justify-content: center; min-width: 0; }
+.kids-cast .kids-scene { width: 100%; max-width: 460px; height: auto; border-radius: 18px; border: 1px solid var(--line); }
 
 /* What you didn't learn at school */
 .school { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 32px; padding-top: 28px; border-top: 1px solid var(--line); }
