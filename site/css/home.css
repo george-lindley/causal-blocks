@@ -2,23 +2,22 @@
 .wrap > section { margin-block: 28px; }
 .wrap h2 { margin: 0 0 10px; font: 800 clamp(26px, 3.2vw, 34px)/1.1 var(--font-display); }
 
-/* Hero: the Suspect and the Effect together (the rest of the family is further down), the line with Mr Confounder's
-   shadow lurking beside it, and one button. */
-.hero { display: grid; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-.hero-lineup {
-  display: flex; justify-content: center; align-items: flex-end;
-  padding: 18px clamp(12px, 4vw, 48px) 0;
+/* Hero: one banner. The Suspect and the Effect stand together in front; Mr Confounder's shadow looms behind them,
+   larger than life, his strings coming down to the pair. The line and the one button sit centred underneath. */
+.hero { display: grid; justify-items: center; text-align: center; gap: 22px; padding: 0 clamp(18px, 4vw, 48px) 34px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.hero-scene {
+  position: relative; justify-self: stretch; height: clamp(220px, 34vw, 400px); margin: 0 calc(-1 * clamp(18px, 4vw, 48px)) 6px;
+  /* A soft backdrop, and a floor to stand on. */
+  background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#e3ebf2, #f6f8fa 70%);
   border-bottom: 1px solid var(--line);
-  /* The family photo: a soft backdrop, and a floor to stand on. */
-  background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#eef6fd, #f6f8fa);
 }
-.hero-lineup { gap: clamp(8px, 3vw, 40px); }
-.hero-lineup img { display: block; width: clamp(120px, 18vw, 220px); height: auto; margin-bottom: 4px; }
-.hero-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 24px clamp(18px, 4vw, 48px) 26px; }
-.hero-text h1 { flex: 1 1 320px; }
-.hero-shadow { width: clamp(72px, 9vw, 110px); height: auto; opacity: 0.9; }
-@media (max-width: 640px) { .hero-shadow { display: none; } }
-.hero h1 { margin: 0; font: 800 clamp(30px, 4.4vw, 52px)/1.05 var(--font-display); }
+.hero-scene img { position: absolute; bottom: 12px; height: auto; }
+/* His shadow thrown on the wall: taller than the room, leaning in over the two, soft at the edges. */
+.hero-scene .hero-shadow { left: 50%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.3; filter: blur(0.7px); }
+.hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 42%; bottom: 14px; }
+.hero-scene .hero-cause { right: 57%; }
+.hero-scene .hero-effect { left: 57%; }
+.hero h1 { margin: 0; max-width: 16ch; font: 800 clamp(30px, 4.4vw, 52px)/1.05 var(--font-display); text-wrap: balance; }
 .hero h1 span { display: block; color: var(--accent); }
 .big-button {
   display: inline-flex; align-items: center; gap: 10px;
@@ -49,7 +48,7 @@
 #taste.solved .together, #taste.solved .together-label { opacity: 0; }
 .link-button { font: 600 15px var(--font-ui); background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
-/* Meet the family: eight characters, four to a line. */
+/* Meet the family: the eight, then the four people who'll fool you, four to a line. */
 .family-sub { margin: 0; color: var(--muted); }
 .family ul { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .family ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -66,6 +65,11 @@
 .member.bystander { --c: #c3ccd1; }
 .member.nudge { --c: #ffc61a; }
 .member.wobble { --c: #ff9ec4; }
+.member.reporter { --c: #d9a066; }
+.member.expert { --c: #cdbf9f; }
+.member.otto { --c: #4f5966; }
+.member.popular { --c: #45cfe6; }
+.family-break { grid-column: 1 / -1; margin: 10px 0 -4px; font: 800 18px/1.2 var(--font-display); color: var(--muted); }
 .more { margin: 8px 0 0; font: 700 17px var(--font-ui); }
 
 /* Two doors (the worksheets door is off until they come back) */
