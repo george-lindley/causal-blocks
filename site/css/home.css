@@ -13,7 +13,7 @@
 }
 .hero-scene img { position: absolute; bottom: 12px; height: auto; }
 .hero-scene .hero-shadow { left: 72%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
-.hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 42%; bottom: 14px; }
+.hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: 14px; }
 .hero-scene .hero-cause { right: 35%; }
 .hero-scene .hero-effect { left: 79%; }
 .hero-copy { position: absolute; left: clamp(18px, 4vw, 48px); top: 50%; transform: translateY(-50%); width: min(48%, 560px); display: grid; gap: 20px; justify-items: start; }
