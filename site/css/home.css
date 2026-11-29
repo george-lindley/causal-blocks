@@ -54,14 +54,13 @@
 #taste.solved .together, #taste.solved .together-label { opacity: 0; }
 .link-button { font: 600 15px var(--font-ui); background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
-/* Meet the family: twelve, four to a line (the eight, then the reporter, the expert, Otto and Mr Popular). */
+/* Meet the family: twelve, four to a line (the eight, then the reporter, the expert, Otto and The Crowd). No role line under the names: the name is the title. */
 .family-sub { margin: 0; color: var(--muted); }
 .family ul { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .family ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .member { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 12px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); }
 .member img { width: 96px; height: auto; }
 .member strong { font: 800 20px/1.1 var(--font-display); }
-.member em { font: 600 13px/1.2 var(--font-ui, inherit); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .member span { font-size: 15px; color: var(--muted); }
 .member.cause { --c: var(--role-treatment); }
 .member.effect { --c: var(--role-outcome); }
@@ -74,7 +73,7 @@
 .member.reporter { --c: #d9a066; }
 .member.expert { --c: #cdbf9f; }
 .member.otto { --c: #4f5966; }
-.member.popular { --c: #45cfe6; }
+.member.crowd { --c: #45cfe6; }
 .more { margin: 8px 0 0; font: 700 17px var(--font-ui); }
 
 /* Two doors (the worksheets door is off until they come back) */
