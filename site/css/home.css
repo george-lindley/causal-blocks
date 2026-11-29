@@ -2,23 +2,29 @@
 .wrap > section { margin-block: 28px; }
 .wrap h2 { margin: 0 0 10px; font: 800 clamp(26px, 3.2vw, 34px)/1.1 var(--font-display); }
 
-/* Hero: one banner. The Suspect and the Effect stand together in front; Mr Confounder's shadow looms behind them,
-   larger than life, his strings coming down to the pair. The line and the one button sit centred underneath. */
-.hero { display: grid; justify-items: center; text-align: center; gap: 22px; padding: 0 clamp(18px, 4vw, 48px) 34px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+/* Hero: one band. On the right the Suspect and the Effect stand together, Mr Confounder's shadow looming on the
+   wall behind them, strings down to the pair; on the left, over the same picture, the line and the one button.
+   On a phone the words move under the picture and the three stand in the middle. */
+.hero { position: relative; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
 .hero-scene {
-  position: relative; justify-self: stretch; height: clamp(220px, 34vw, 400px); margin: 0 calc(-1 * clamp(18px, 4vw, 48px)) 6px;
-  /* A soft backdrop, and a floor to stand on. */
+  position: relative; height: clamp(220px, 34vw, 400px);
+  /* A wall, and a floor to stand on. */
   background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#e3ebf2, #f6f8fa 70%);
-  border-bottom: 1px solid var(--line);
 }
 .hero-scene img { position: absolute; bottom: 12px; height: auto; }
-/* His shadow thrown on the wall: taller than the room, leaning in over the two, soft at the edges. */
-.hero-scene .hero-shadow { left: 50%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.3; filter: blur(0.7px); }
+.hero-scene .hero-shadow { left: 72%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
 .hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 42%; bottom: 14px; }
-.hero-scene .hero-cause { right: 57%; }
-.hero-scene .hero-effect { left: 57%; }
-.hero h1 { margin: 0; max-width: 16ch; font: 800 clamp(30px, 4.4vw, 52px)/1.05 var(--font-display); text-wrap: balance; }
+.hero-scene .hero-cause { right: 35%; }
+.hero-scene .hero-effect { left: 79%; }
+.hero-copy { position: absolute; left: clamp(18px, 4vw, 48px); top: 50%; transform: translateY(-50%); width: min(48%, 560px); display: grid; gap: 20px; justify-items: start; }
+.hero h1 { margin: 0; font: 800 clamp(28px, 3.7vw, 46px)/1.05 var(--font-display); text-wrap: balance; }
 .hero h1 span { display: block; color: var(--accent); }
+@media (max-width: 760px) {
+  .hero-scene .hero-shadow { left: 50%; }
+  .hero-scene .hero-cause { right: 57%; }
+  .hero-scene .hero-effect { left: 57%; }
+  .hero-copy { position: static; transform: none; width: auto; padding: 22px 18px 28px; justify-items: center; text-align: center; }
+}
 .big-button {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 16px 30px; border-radius: 16px;
