@@ -8,17 +8,36 @@
 .cu-lineup { width: 100%; height: auto; }
 @media (max-width: 860px) { .cu-intro { grid-template-columns: minmax(0, 1fr); } }
 
-.cu-group { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: 0 48px; align-items: start;
-  padding-block: clamp(36px, 5vw, 56px); border-top: 1px solid var(--line); }
-.cu-intro + .cu-group { border-top: 0; }
-.cu-group h2, .cu-lede { grid-column: 1; }
+/* The units: a syllabus down the page. Each unit's number sits on a rail that runs from the first to the last; beside it
+   the title, the lede and the unit's shape as a little map (the game's board: blocks and straight arrows); the cards on the right. */
+.cu-group { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr); gap: 24px 48px; align-items: start;
+  padding-block: clamp(32px, 4vw, 48px); }
+.cu-group::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--line); }
+.cu-intro + .cu-group::before { top: clamp(32px, 4vw, 48px); }
+.cu-group.last::before { bottom: auto; height: calc(clamp(32px, 4vw, 48px) + 20px); }
+.cu-head { position: relative; padding-left: 64px; }
+.cu-num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--ink); color: #fff; font: 400 20px var(--font-display); box-shadow: 0 0 0 6px #fff; }
+.cu-unit { display: block; margin: 2px 0 2px; font: 800 13px var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.cu-head h2 { margin-bottom: 8px !important; }
+.cu-map { margin: 18px 0 0; max-width: 320px; padding: 12px; background-color: #fff; background-image: radial-gradient(var(--grid) 1.1px, transparent 1.2px);
+  background-size: 18px 18px; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.cu-map svg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .cu-group { grid-template-columns: minmax(0, 1fr); } .cu-cards { padding-left: 64px; } }
+@media (max-width: 600px) {
+  .cu-group::before { display: none; }
+  .cu-head { padding-left: 0; } .cu-num { position: static; margin-bottom: 8px; box-shadow: none; } .cu-cards { padding-left: 0; }
+}
+.cu-lede { grid-column: 1; }
 .cu-cards { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 900px) { .cu-group { grid-template-columns: minmax(0, 1fr); } .cu-group h2, .cu-lede, .cu-cards { grid-column: 1; grid-row: auto; } }
 .cu-lede { margin: 0 0 18px; max-width: 62ch; font-size: 18px; color: var(--muted); }
 .cu-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 600px) { .cu-cards { grid-template-columns: minmax(0, 1fr); } }
-.member.cu-card { justify-items: start; text-align: left; gap: 6px; padding: 20px 22px 22px; }
-.member.cu-card .m-art { width: 110px; margin-bottom: 4px; }
+/* A card: the character big on the left, the words beside. */
+.member.cu-card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; row-gap: 4px; justify-items: start; align-content: start; text-align: left; padding: 18px 20px 20px 10px; }
+.member.cu-card > :not(.m-art) { grid-column: 2; }
+.member.cu-card .m-art { grid-column: 1; grid-row: 1 / span 5; align-self: start; width: 150px; margin: -12px -16px 0 -22px; }
 .member .cu-term { font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #000); }
 .member.cu-card strong { font-size: 22px; }
 .cu-rule { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
