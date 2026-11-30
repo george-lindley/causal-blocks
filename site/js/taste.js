@@ -32,6 +32,8 @@ function draw() {
   if (right && !solved) solved = true;
   board.draw({ ice: [Role.TREATMENT], sharks: [Role.OUTCOME], hot: [solved ? Role.CONFOUNDER : Role.PRECISION] });
   svg.classList.toggle("solved", solved);
+  // Once an arrow is drawn, the dotted line and its words step aside (they clash with arrows), and so does the hint.
+  svg.parentElement.classList.toggle("drawn", edges.length > 0 || solved);
   svg.classList.toggle("board-locked", solved);
   // The dotted line: what the data shows (they go up together), not an arrow.
   const path = document.createElementNS(NS, "path");

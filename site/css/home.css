@@ -85,12 +85,25 @@ html { overflow-x: clip; }
 .taste-result.won { color: var(--good); }
 .taste-result.nope { color: var(--mistake); }
 .taste-result img { width: 64px; height: auto; vertical-align: middle; margin-right: 8px; float: left; }
-.taste-board { max-width: 640px; width: 100%; justify-self: center; background: #fff; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); }
-#taste { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+.taste-board { max-width: 640px; width: 100%; justify-self: center; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
+#taste { display: block; width: 100%; height: auto; border-radius: 16px; touch-action: none; user-select: none; -webkit-user-select: none;
   background-color: var(--surface); background-image: radial-gradient(var(--grid) 1.1px, transparent 1.2px); background-size: 22px 22px; }
 #taste .together { fill: none; stroke: #f1b40f; stroke-width: 6; stroke-dasharray: 2 10; stroke-linecap: round; transition: opacity 0.8s; }
 #taste .together-label { font: 800 15px var(--font-display); fill: #b8860b; transition: opacity 0.8s; }
-#taste.solved .together, #taste.solved .together-label { opacity: 0; }
+.taste-board.drawn #taste .together, .taste-board.drawn #taste .together-label { opacity: 0; }
+/* It's a puzzle, not a picture: a sticker on the board, and Hot weather pulsing, until the first arrow. */
+.taste-board { position: relative; }
+.taste-try { position: absolute; left: 50%; top: -20px; white-space: nowrap; margin: 0; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 12px;
+  background: #ffc61a; box-shadow: 3px 3px 0 var(--ink); font: 600 15px var(--font-ui); transform: translateX(-50%) rotate(-3deg); pointer-events: none;
+  transition: opacity 0.3s; animation: try-nudge 2.4s ease-in-out infinite; }
+.taste-try b { font-weight: 900; }
+.taste-try span { display: inline-block; font-weight: 900; }
+.taste-board.drawn .taste-try { opacity: 0; animation: none; }
+@keyframes try-nudge { 0%, 70%, 100% { transform: translateX(-50%) rotate(-3deg); } 80% { transform: translateX(-50%) rotate(-3deg) translateY(-5px); } 90% { transform: translateX(-50%) rotate(-3deg) translateY(1px); } }
+.taste-board:not(.drawn) [data-node="hot"] > rect:first-of-type { animation: hot-pulse 1.4s ease-in-out infinite; }
+@keyframes hot-pulse { 50% { stroke: var(--accent); stroke-width: 6px; } }
+@media (max-width: 520px) { .taste-try { top: -24px; font-size: 13px; padding: 5px 10px; } .taste-try .ty { display: none; } }
+@media (prefers-reduced-motion: reduce) { .taste-try, .taste-board [data-node="hot"] > rect { animation: none !important; } }
 .link-button { font: 600 15px var(--font-ui); background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
 /* Meet the family: twelve, six to a line (the eight, then the reporter, the expert, Otto and The Crowd). No role line under the names: the name is the title. */
