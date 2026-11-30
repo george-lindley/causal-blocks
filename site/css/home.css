@@ -179,9 +179,11 @@ html { overflow-x: clip; }
 .member.bystander:is(:hover, .play) .a-note.n3 { animation-delay: 1.2s; }
 @keyframes b-note { 0% { opacity: 0; transform: translate(-6px, 30px) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -34px) scale(1); } }
 /* Noah Lott wags his finger. */
-/* Noah Lott, hands behind his back, turns side to side on his feet. */
-.member.expert:is(:hover, .play) .m-art { animation: e-sway 0.7s ease-in-out infinite alternate; }
-@keyframes e-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+/* Noah Lott, hands behind his back, turns to look one way, then the other, his eyes going with him. */
+.member.expert:is(:hover, .play) .m-art { animation: e-turn 2.4s ease-in-out infinite; }
+.member.expert:is(:hover, .play) .a-look { animation: e-look 2.4s ease-in-out infinite; }
+@keyframes e-turn { 0%, 100% { transform: perspective(500px) rotateY(0); } 20%, 38% { transform: perspective(500px) rotateY(-32deg); } 62%, 80% { transform: perspective(500px) rotateY(32deg); } }
+@keyframes e-look { 0%, 100% { transform: none; } 20%, 38% { transform: translateX(-4px); } 62%, 80% { transform: translateX(4px); } }
 /* Otto Complete types in his speech bubble. */
 .member.otto:is(:hover, .play) .a-dot { animation: o-dot 1.2s ease-in-out infinite; }
 .member.otto:is(:hover, .play) .a-dot.d2 { animation-delay: 0.2s; }
