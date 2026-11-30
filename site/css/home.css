@@ -27,31 +27,26 @@ html { overflow-x: clip; }
   }
 }
 .wrap > .hero { margin-block: 0; }
-.hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); border-bottom: 1px solid var(--line); }
+.hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); }
 .hero-scene {
   position: relative; height: calc(clamp(220px, 34vw, 400px) + var(--top-h, 0px)); border-top: var(--top-h, 0px) solid transparent; box-sizing: border-box;
   /* A wall, and a floor to stand on. */
   background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#e3ebf2, #f6f8fa 70%);
 }
 .hero-stage { position: absolute; inset: 0; max-width: var(--page); margin-inline: auto; }
-/* A puppet theatre, for the puppet master: small curtains drawn back at the two edges, and a spotlight on the stage. */
+/* A puppet theatre, for the puppet master: small curtains drawn back at the two edges. */
 .hero-scene { --curtain: calc(var(--gutter) - 10px); }
 .hero-scene::before, .hero-scene::after { content: ""; position: absolute; top: calc(-1 * var(--top-h, 0px)); bottom: 0; width: var(--curtain); z-index: 1;
   background: repeating-linear-gradient(90deg, #a8323a 0 10px, #c9474a 10px 26px, #b73b40 26px 34px); }
 .hero-scene::before { left: 0; border-right: 3px solid var(--ink); border-radius: 0 0 100% 0 / 0 0 55% 0; }
 .hero-scene::after { right: 0; border-left: 3px solid var(--ink); border-radius: 0 0 0 100% / 0 0 0 55%; }
-/* The boards, and a spotlight on the two in front: a soft cone from above and its pool on the floor, drawn on the
-   stage so it follows them at any width. */
-.hero-scene { background: linear-gradient(to top, #d9c7a8 0 12px, transparent 12px), linear-gradient(#dfe6ee, #f6f8fa 75%); background-origin: border-box; }
-.hero-stage { --spot: 72%; background:
-  radial-gradient(ellipse 26% 8% at var(--spot) calc(100% - 8px), rgba(255, 233, 180, 0.95), transparent 70%),
-  conic-gradient(from 170deg at var(--spot) -10%, transparent 0deg, rgba(255, 244, 214, 0.7) 4deg 16deg, transparent 20deg); }
-@media (max-width: 760px) {
-  .hero-stage { --spot: 50%; }
-}
+/* The wall, and the floor: the banner's ink bottom edge, which the two stand on (their pictures leave 13% of their
+   height under the feet, hence the negative bottom); it's also the break before the puzzle. */
+.hero-scene { background: linear-gradient(#dfe6ee, #edf1f5); background-origin: border-box; border-bottom: 3px solid var(--ink); }
+@media (max-width: 760px) { .hero { border-bottom: 1px solid var(--line); } }
 .hero-scene img { position: absolute; bottom: 12px; height: auto; }
-.hero-scene .hero-shadow { left: 72%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
-.hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: 14px; }
+.hero-scene .hero-shadow { left: 72%; bottom: -5%; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
+.hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: -6.4%; }
 .hero-scene .hero-cause { right: 32%; }
 .hero-scene .hero-effect { left: 76%; }
 .hero-copy { position: absolute; left: calc(max(0px, (100% - var(--page)) / 2) + clamp(18px, 4vw, 48px)); top: calc(50% + var(--top-h, 0px) / 2); transform: translateY(-50%); width: min(48%, 560px); display: grid; gap: 20px; justify-items: start; }
