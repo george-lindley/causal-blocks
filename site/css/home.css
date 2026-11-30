@@ -91,17 +91,14 @@ html { overflow-x: clip; }
 #taste .together { fill: none; stroke: #f1b40f; stroke-width: 6; stroke-dasharray: 2 10; stroke-linecap: round; transition: opacity 0.8s; }
 #taste .together-label { font: 800 15px var(--font-display); fill: #b8860b; transition: opacity 0.8s; }
 .taste-board.drawn #taste .together, .taste-board.drawn #taste .together-label { opacity: 0; }
-/* It's a puzzle, not a picture: the task in a call-out on the left (the board stays as it is), and Hot weather's
-   outline pulsing until the first arrow. */
+/* It's a puzzle, not a picture: the task in a call-out on the left; the board stays as it is. */
 .taste-try { margin: 8px 0 12px; padding: 14px 18px 16px; max-width: 460px; background: #fff4dc; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
 .taste .taste-try p { margin: 0; }
 .taste .taste-try-head { margin-bottom: 4px; font: 400 20px/1.2 var(--font-display); color: var(--ink); }
 .taste-try-head span { display: inline-block; color: var(--accent); animation: try-point 1.6s ease-in-out infinite; }
 @keyframes try-point { 50% { transform: translateX(6px); } }
-.taste-board:not(.drawn) [data-node="hot"] > rect:first-of-type { animation: hot-pulse 1.4s ease-in-out infinite; }
-@keyframes hot-pulse { 50% { stroke: var(--accent); stroke-width: 6px; } }
 @media (max-width: 860px) { .taste-try-head span { transform: rotate(90deg); animation: none; } }
-@media (prefers-reduced-motion: reduce) { .taste-board [data-node="hot"] > rect, .taste-try-head span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .taste-try-head span { animation: none !important; } }
 .link-button { font: 600 15px var(--font-ui); background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
 /* Meet the family: twelve, six to a line (the eight, then the reporter, the expert, Otto and The Crowd). No role line under the names: the name is the title. */
