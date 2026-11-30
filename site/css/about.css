@@ -1,20 +1,29 @@
-/* Why causation: the homepage's look (home.css: the header on the stage, the bands, the doors, the ink ending) round
-   the page's words. A stage banner with the ice cream and the sharks; then two columns, the four behind a link on the
+/* Why causation: the homepage's look (home.css: the header, the bands, the doors, the ink ending) round
+   the page's words. The title and the headline a newspaper could print; then two columns, the four behind a link on the
    cream band, how to find out on the dotted board, the door to the game, the reading list open, and get in touch. */
 .wrap > section { margin-block: 0; }
 .wrap h3 { margin: 0 0 6px; font: 800 20px/1.15 var(--font-display); }
 .why-text p, .why-lede, .why-catch { max-width: 62ch; }
 .why-lede { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
 
-/* The banner: the homepage's stage, the two that go up together in front of the puppet master. */
-.why-hero .hero-copy { gap: 14px; width: min(46%, 560px); }
-.why-hero .standfirst { margin: 0; font-size: 18px; line-height: 1.5; max-width: 46ch; }
-.why-pair { position: absolute; left: 72%; bottom: 14px; transform: translateX(-50%); width: min(44%, 540px); height: auto; }
-@media (max-width: 1000px) {
-  .why-hero .hero-copy { position: static; transform: none; width: auto; padding: 24px var(--gutter) 32px; justify-items: center; text-align: center; }
-  .why-hero .hero-stage { --spot: 50%; }
-  .why-hero .hero-shadow { left: 50%; }
-  .why-pair { left: 50%; width: min(86%, 540px); }
+/* The opening: the title, and the headline a newspaper could print, Corey Lashun's (the homepage has the stage). */
+.why-intro { --band: #eef3f7; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; padding-block: clamp(40px, 6vw, 84px); }
+.why-intro h1 { margin: 0 0 16px; font: 800 clamp(32px, 4.4vw, 54px)/1.05 var(--font-display); text-wrap: balance; }
+.why-intro h1 span { display: block; color: var(--accent); }
+.why-intro .standfirst { margin: 0; font-size: 19px; max-width: 46ch; }
+.paper { position: relative; margin: 0; justify-self: center; width: min(100%, 500px); padding: 22px 26px 18px; background: #fffdf7;
+  border: 2px solid var(--ink); border-radius: 6px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(-2deg); }
+.paper p { margin: 0; }
+.paper-mast { font: 400 30px/1 var(--font-display); text-align: center; letter-spacing: 0.02em; }
+.paper-date { margin-top: 8px !important; padding: 5px 0; border-block: 2px solid var(--ink); text-align: center; font: 700 12px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.paper-head { margin-top: 14px !important; font: 400 clamp(26px, 3vw, 36px)/1.05 var(--font-display); }
+.paper-chart { display: block; width: 100%; height: auto; margin-top: 10px; }
+.paper-by { font: 700 13px var(--font-ui); color: var(--muted); }
+.paper-reporter { position: absolute; right: -34px; top: -62px; width: 104px; height: auto; transform: rotate(6deg); }
+@media (max-width: 860px) {
+  .why-intro { grid-template-columns: minmax(0, 1fr); }
+  .paper { width: calc(100% - 28px); }
+  .paper-reporter { right: -14px; width: 84px; top: -52px; }
 }
 
 /* Two things going up together: the words, and the map that explains them. */
