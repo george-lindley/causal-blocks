@@ -27,6 +27,26 @@ html { overflow-x: clip; }
   background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#e3ebf2, #f6f8fa 70%);
 }
 .hero-stage { position: absolute; inset: 0; max-width: var(--page); margin-inline: auto; }
+/* A puppet theatre, for the puppet master: curtains drawn back at the two edges, a pelmet across the top and a
+   spotlight on the stage. The curtains take the room the centred page leaves, so a wide screen gets wide drapes. */
+.hero-scene { --curtain: min(18vw, calc(max(0px, (100vw - var(--page)) / 2) + 24px)); }
+.hero-scene::before, .hero-scene::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--curtain); z-index: 1;
+  background: repeating-linear-gradient(90deg, #a8323a 0 10px, #c9474a 10px 26px, #b73b40 26px 34px); }
+.hero-scene::before { left: 0; border-right: 3px solid var(--ink); border-radius: 0 0 100% 0 / 0 0 55% 0; }
+.hero-scene::after { right: 0; border-left: 3px solid var(--ink); border-radius: 0 0 0 100% / 0 0 0 55%; }
+.hero-pelmet { position: absolute; inset: 0 0 auto; height: 30px; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, #a8323a 21px, var(--ink) 22px 24.5px, transparent 25px) 0 0 / 46px 34px repeat-x,
+    linear-gradient(#a8323a 0 10px, transparent 10px); }
+/* The boards, and a spotlight on the two in front: a soft cone from above and its pool on the floor, drawn on the
+   stage so it follows them at any width. */
+.hero-scene { background: linear-gradient(to top, #d9c7a8 0 12px, transparent 12px), linear-gradient(#dfe6ee, #f6f8fa 75%); }
+.hero-stage { --spot: 72%; background:
+  radial-gradient(ellipse 26% 8% at var(--spot) calc(100% - 8px), rgba(255, 233, 180, 0.95), transparent 70%),
+  conic-gradient(from 170deg at var(--spot) -10%, transparent 0deg, rgba(255, 244, 214, 0.7) 4deg 16deg, transparent 20deg); }
+@media (max-width: 760px) {
+  .hero-scene::before, .hero-scene::after { width: 18px; }
+  .hero-stage { --spot: 50%; }
+}
 .hero-scene img { position: absolute; bottom: 12px; height: auto; }
 .hero-scene .hero-shadow { left: 72%; bottom: 12px; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
 .hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: 14px; }
