@@ -105,26 +105,58 @@ html { overflow-x: clip; }
   .family .member { scroll-snap-align: start; }
 }
 .member { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 12px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); }
-.member img { width: clamp(96px, 7vw, 132px); height: auto; transform-origin: 50% 100%; }
+.member img, .member .m-art { width: clamp(96px, 7vw, 132px); height: auto; transform-origin: 50% 100%; overflow: visible; }
 .member { transition: transform 0.2s, box-shadow 0.2s; }
 .member:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(31, 41, 51, 0.1); }
 /* On hover, each character does their own thing. */
 .member:hover img { animation: m-bob 0.7s ease-in-out infinite alternate; }
 .member.cause:hover img { animation: m-lean 0.6s ease-in-out infinite alternate; }
 .member.effect:hover img { animation: m-jump 0.5s cubic-bezier(.3, 0, .5, 1) infinite alternate; }
-.member.confounder:hover img { animation: m-sway 1.2s ease-in-out infinite alternate; }
 .member.mediator:hover img { animation: m-dash 0.8s ease-in-out infinite alternate; }
-.member.bouncer:hover img { animation: m-nod 0.9s ease-in-out infinite alternate; }
 .member.wobble:hover img { animation: m-jiggle 0.12s linear infinite alternate; }
-.member.nudge:hover img { animation: m-lean 0.4s ease-in-out infinite alternate; }
 .member.crowd:hover img { animation: m-jump 0.35s ease-in-out infinite alternate; }
 @keyframes m-bob { to { transform: translateY(-6px); } }
 @keyframes m-lean { to { transform: rotate(8deg) translateX(6px); } }
 @keyframes m-jump { to { transform: translateY(-14px) scaleY(1.04); } }
-@keyframes m-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes m-dash { from { transform: translateX(-8px); } to { transform: translateX(10px) rotate(-4deg); } }
-@keyframes m-nod { to { transform: rotate(-4deg) translateY(2px); } }
 @keyframes m-jiggle { from { transform: translate(-2px, 1px) rotate(-3deg); } to { transform: translate(2px, -1px) rotate(3deg); } }
+/* Seven of them are drawn on the page (not pictures), so their props can move: the parts are classed a-… in
+   index.html, copied from the game's img/cast/ drawings. */
+.m-art g, .m-art circle { transform-box: view-box; }
+/* Miss Nudge pulls her slingshot back and lets fly. */
+.m-art .a-band { transform-origin: 183px 128px; }
+.member.nudge:hover .a-band { animation: n-band 1.4s ease-in infinite; }
+.member.nudge:hover .a-stone { animation: n-stone 1.4s ease-in infinite; }
+@keyframes n-band { 0% { transform: none; } 45% { transform: scaleX(1.55); } 52%, 100% { transform: none; } }
+@keyframes n-stone { 0% { transform: none; } 45% { transform: translateX(-17px); } 52% { transform: translateX(31px) translateY(-6px); opacity: 1; }
+  70% { transform: translate(110px, -70px); opacity: 0; } 71% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+/* Mr Confounder works his strings: one hand up, then the other. */
+.member.confounder:hover .a-left { animation: c-hand 1s ease-in-out infinite; }
+.member.confounder:hover .a-right { animation: c-hand 1s ease-in-out -0.5s infinite; }
+@keyframes c-hand { 0%, 100% { transform: none; } 50% { transform: translateY(-16px); } }
+/* The Doorman swings his rope across the door. */
+.m-art .a-rope { transform-origin: 206px 122px; }
+.member.bouncer:hover .a-rope { animation: d-rope 1.3s ease-in-out infinite alternate; }
+@keyframes d-rope { to { transform: rotate(24deg); } }
+/* Nobody Special whistles: notes float up, one after another. */
+.m-art .a-note.n2, .m-art .a-note.n3 { opacity: 0; }
+.member.bystander:hover .a-note { animation: b-note 1.8s ease-out infinite; }
+.member.bystander:hover .a-note.n2 { animation-delay: 0.6s; }
+.member.bystander:hover .a-note.n3 { animation-delay: 1.2s; }
+@keyframes b-note { 0% { opacity: 0; transform: translate(-6px, 30px) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -34px) scale(1); } }
+/* Noah Lott wags his finger. */
+.m-art .a-finger { transform-origin: 156px 128px; }
+.member.expert:hover .a-finger { animation: e-wag 0.35s ease-in-out infinite alternate; }
+@keyframes e-wag { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+/* Otto Complete types in his speech bubble. */
+.member.otto:hover .a-dot { animation: o-dot 1.2s ease-in-out infinite; }
+.member.otto:hover .a-dot.d2 { animation-delay: 0.2s; }
+.member.otto:hover .a-dot.d3 { animation-delay: 0.4s; }
+@keyframes o-dot { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+/* Corey Lashun waves his paper about. */
+.m-art .a-paper { transform-origin: 152px 152px; }
+.member.reporter:hover .a-paper { animation: r-wave 0.45s ease-in-out infinite alternate; }
+@keyframes r-wave { from { transform: rotate(-10deg); } to { transform: rotate(8deg); } }
 @media (max-width: 600px) { .member strong { font-size: 18px; } }
 .member strong { font: 800 20px/1.1 var(--font-display); }
 .member span { font-size: 15px; color: var(--muted); }
@@ -217,5 +249,5 @@ html { overflow-x: clip; }
 .school li span { display: block; font-size: 15px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .big-button, .door, .member, .door-peek img { transition: none; }
-  .member:hover, .member:hover img { transform: none; animation: none !important; }
+  .member:hover, .member:hover img, .member:hover .m-art * { transform: none; animation: none !important; }
 }
