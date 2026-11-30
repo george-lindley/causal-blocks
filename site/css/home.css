@@ -96,8 +96,37 @@
 .kids-button { background: var(--role-treatment); color: var(--ink); }
 .kids-button:hover { background: var(--ink); color: #fff; }
 /* The kids' own first puzzle, in the kids' game's ink: Biscuit and the post. */
-.kids-cast { display: flex; justify-content: center; min-width: 0; }
-.kids-cast .kids-scene { width: 100%; max-width: 460px; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+.kids-cast { display: flex; justify-content: center; min-width: 0; text-decoration: none; color: inherit; }
+/* A retro handheld: a cream shell, a dark bezel round the screen, a cross pad, two round buttons, two pills and a
+   speaker. Our own shapes and colours (the cast's orange and blue), no console maker's. */
+.handheld { --shell: #ebe4d3; --shell-edge: #cfc6b0; --bezel: #4a5160; --hh-ink: #1c1f26;
+  width: min(100%, 400px); padding: 22px 22px 26px; background: var(--shell); border-radius: 22px 22px 64px 22px;
+  box-shadow: inset 0 -6px 0 var(--shell-edge), inset 0 2px 0 #fffaf0, 0 14px 30px rgba(0, 0, 0, 0.18); border: 2px solid var(--hh-ink);
+  transition: transform 0.2s ease; }
+.kids-cast:hover .handheld { transform: rotate(-1.5deg) translateY(-3px); }
+.hh-bezel { position: relative; background: var(--bezel); border-radius: 12px 12px 36px 12px; padding: 26px 26px 14px 34px; }
+.hh-bezel .kids-scene { display: block; width: 100%; height: auto; border-radius: 4px; border: 2px solid #22262e; background: #fff; }
+.hh-led { position: absolute; left: 12px; top: 42%; width: 9px; height: 9px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 8px #ff5a4a; }
+.hh-power { position: absolute; left: 5px; top: calc(42% + 14px); font: 700 7px var(--font-ui); letter-spacing: 0.08em; color: #b9bfcb; }
+.hh-brand { display: block; margin-top: 10px; font: 900 13px var(--font-ui); letter-spacing: 0.12em; color: #e8e2d2; }
+.hh-brand i { font-style: italic; color: var(--role-treatment, #ff8a1f); letter-spacing: 0.02em; text-transform: none; font-size: 15px; }
+.hh-controls { display: flex; justify-content: space-between; align-items: center; padding: 26px 10px 10px 14px; }
+/* The cross pad: two bars crossed. */
+.hh-dpad { position: relative; width: 76px; height: 76px; }
+.hh-dpad i { position: absolute; background: var(--hh-ink); border-radius: 5px; }
+.hh-dpad i:first-child { left: 26px; top: 0; width: 24px; height: 76px; }
+.hh-dpad i:last-child { left: 0; top: 26px; width: 76px; height: 24px; }
+.hh-ab { display: flex; gap: 14px; transform: rotate(-24deg); }
+.hh-ab b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--role-confounder, #1e90ff);
+  border: 2px solid var(--hh-ink); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25); font: 900 14px var(--font-ui); color: #fff; }
+.hh-ab b:last-child { background: var(--role-treatment, #ff8a1f); transform: translateY(-14px); }
+.hh-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 4px 0 40px; }
+.hh-pills { display: flex; gap: 14px; transform: rotate(-24deg); }
+.hh-pills i { display: block; width: 42px; height: 11px; border-radius: 8px; background: #8c8676; }
+.hh-speaker { display: flex; gap: 7px; transform: rotate(-24deg); margin-right: 6px; }
+.hh-speaker i { width: 6px; height: 42px; border-radius: 4px; background: var(--shell-edge); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
+@media (max-width: 860px) { .handheld { width: min(100%, 320px); } }
+@media (prefers-reduced-motion: reduce) { .handheld { transition: none; } .kids-cast:hover .handheld { transform: none; } }
 
 /* What you didn't learn at school */
 .school { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 32px; padding-top: 28px; border-top: 1px solid var(--line); }
