@@ -142,7 +142,6 @@ html { overflow-x: clip; }
 .member.crowd:is(:hover, .play) .a-head.h3 { animation-delay: -0.35s; animation-duration: 0.56s; }
 .member.crowd:is(:hover, .play) .a-head.h4 { animation-delay: -0.1s; animation-duration: 0.47s; }
 @keyframes c-nod { to { transform: translateY(-7px); } }
-@keyframes m-bob { to { transform: translateY(-6px); } }
 @keyframes m-jump { to { transform: translateY(-14px) scaleY(1.04); } }
 /* The family are drawn on the page (not pictures), so their props can move: the parts are classed a-… in
    index.html, copied from the game's img/cast/ drawings. On a phone (no hover) each plays once as it scrolls in
