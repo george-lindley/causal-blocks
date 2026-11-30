@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css?v=20261130k">
+<link rel="stylesheet" href="css/about.css?v=20261130k">
 </head>
 <body>
 <div class="wrap">
@@ -24,153 +26,189 @@
     </nav>
   </header>
 
-  <article class="prose why">
-    <h1>Correlation isn't causation. So what is?</h1>
-    <p class="standfirst">You've probably heard it: <i>correlation isn't causation</i>. Two things going up together
-      doesn't prove one causes the other. But hardly anyone tells you what to do next. That's what this site is for.</p>
-
-    <h2>Two things going up together</h2>
-    <p>On hot summer days, ice cream sales go up. So do shark attacks. A newspaper could print
-      <b>"Ice cream causes shark attacks!"</b> and the numbers would seem to back it up.</p>
-    <p>That pattern is a <b>correlation</b>: when one thing is high, the other tends to be high too.
-      A <b>cause</b> is different. It means that if you <i>changed</i> one thing, the other would change because of it.
-      Banning ice cream wouldn't save a single swimmer.</p>
-
-    <h2>Who's really behind it?</h2>
-    <p>When two things go together, one of these is usually behind it.</p>
-    <div class="why-behind">
-      <div class="why-card" style="--c: var(--role-confounder)">
-        <img src="https://play.causalblocks.com/img/cast/confounder.svg" alt="" width="80" height="87">
-        <div><h3>Confounder: a hidden cause</h3>
-          <p>Something else causes both. Hot weather sells ice cream <i>and</i> sends people into the sea, where the sharks are.
-            It pulls two strings at once, so two things rise together without ever touching.</p></div>
+  <section class="hero why-hero" aria-labelledby="why-title">
+    <div class="hero-scene" role="img" aria-label="Ice cream sales and shark attacks, joined by a dotted line: they go up together. Behind them looms the shadow of a figure in a top hat, pulling strings">
+      <div class="hero-stage">
+        <img class="hero-shadow" src="img/confounder-silhouette-hero.svg" alt="" width="240" height="260">
+        <svg class="why-pair" viewBox="0 0 560 226" width="560" height="226" aria-hidden="true"><style>.b-name{font:700 25px "Zen Kaku Gothic New",system-ui,sans-serif;fill:#1f2933}.b-tog{font:400 19px "Dela Gothic One",system-ui,sans-serif;fill:#b8860b}</style><path d="M110 158 Q280 232 450 158" fill="none" stroke="#f1b40f" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/><text x="280" y="220" text-anchor="middle" class="b-tog">they go up together</text><rect x="4" y="72" width="212" height="84" rx="18" fill="#ff8a1f" stroke="#1f2933" stroke-width="4"/><text x="24" y="112" class="b-name">Ice cream sales</text><circle cx="172" cy="72" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="174" cy="73" r="5.5" fill="#1f2933"/><circle cx="199" cy="72" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="201" cy="73" r="5.5" fill="#1f2933"/><rect x="344" y="72" width="212" height="84" rx="18" fill="#00b386" stroke="#1f2933" stroke-width="4"/><text x="364" y="112" class="b-name">Shark attacks</text><circle cx="512" cy="72" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="514" cy="73" r="5.5" fill="#1f2933"/><circle cx="539" cy="72" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="541" cy="73" r="5.5" fill="#1f2933"/></svg>
       </div>
-      <div class="why-card" style="--c: var(--edge)">
+    </div>
+    <div class="hero-copy">
+      <h1 id="why-title">Correlation isn't causation. <span>So what is?</span></h1>
+      <p class="standfirst">You've probably heard it: <i>correlation isn't causation</i>. Two things going up together
+        doesn't prove one causes the other. But hardly anyone tells you what to do next. That's what this site is for.</p>
+    </div>
+  </section>
+
+  <section class="why-two" aria-labelledby="two-title">
+    <div class="why-text">
+      <h2 id="two-title">Two things going up together</h2>
+      <p>On hot summer days, ice cream sales go up. So do shark attacks. A newspaper could print
+        <b>"Ice cream causes shark attacks!"</b> and the numbers would seem to back it up.</p>
+      <p>That pattern is a <b>correlation</b>: when one thing is high, the other tends to be high too.
+        A <b>cause</b> is different. It means that if you <i>changed</i> one thing, the other would change because of it.
+        Banning ice cream wouldn't save a single swimmer.</p>
+    </div>
+    <figure class="why-board">
+      <svg viewBox="0 0 560 380" width="560" height="380" role="img" aria-label="A map: Hot weather at the top, with an arrow to Ice cream sales and an arrow to Shark attacks. The dotted line between them is only a correlation."><style>.b-name{font:700 25px "Zen Kaku Gothic New",system-ui,sans-serif;fill:#1f2933}.b-tog{font:400 19px "Dela Gothic One",system-ui,sans-serif;fill:#b8860b}</style><defs><marker id="hd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2933"/></marker></defs><path d="M150 342 Q280 392 410 342" fill="none" stroke="#f1b40f" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" opacity="0.45"/><path d="M230 128 L140 236" stroke="#1f2933" stroke-width="5" stroke-linecap="round" marker-end="url(#hd)"/><path d="M330 128 L420 236" stroke="#1f2933" stroke-width="5" stroke-linecap="round" marker-end="url(#hd)"/><rect x="174" y="40" width="212" height="84" rx="18" fill="#e6ebee" stroke="#1f2933" stroke-width="4"/><text x="194" y="80" class="b-name">Hot weather</text><circle cx="342" cy="40" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="344" cy="41" r="5.5" fill="#1f2933"/><circle cx="369" cy="40" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="371" cy="41" r="5.5" fill="#1f2933"/><rect x="20" y="258" width="212" height="84" rx="18" fill="#ff8a1f" stroke="#1f2933" stroke-width="4"/><text x="40" y="298" class="b-name">Ice cream sales</text><circle cx="188" cy="258" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="190" cy="259" r="5.5" fill="#1f2933"/><circle cx="215" cy="258" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="217" cy="259" r="5.5" fill="#1f2933"/><rect x="328" y="258" width="212" height="84" rx="18" fill="#00b386" stroke="#1f2933" stroke-width="4"/><text x="348" y="298" class="b-name">Shark attacks</text><circle cx="496" cy="258" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="498" cy="259" r="5.5" fill="#1f2933"/><circle cx="523" cy="258" r="12" fill="#fff" stroke="#1f2933" stroke-width="3"/><circle cx="525" cy="259" r="5.5" fill="#1f2933"/></svg>
+    </figure>
+  </section>
+
+  <section class="why-behind band" aria-labelledby="behind-title">
+    <h2 id="behind-title">Who's really behind it?</h2>
+    <p class="why-lede">When two things go together, one of these is usually behind it.</p>
+    <ul class="why-cards">
+      <li class="why-card" style="--c: var(--role-confounder)">
+        <img src="https://play.causalblocks.com/img/cast/confounder.svg" alt="" width="240" height="260" loading="lazy">
+        <span class="why-who">Mr Confounder</span>
+        <h3>Confounder: a hidden cause</h3>
+        <p>Something else causes both. Hot weather sells ice cream <i>and</i> sends people into the sea, where the sharks are.
+          It pulls two strings at once, so two things rise together without ever touching.</p>
+      </li>
+      <li class="why-card" style="--c: #74828f">
         <span class="why-arrow" aria-hidden="true">⇄</span>
-        <div><h3>The arrow points the other way</h3>
-          <p>Towns with more police have more crime. The police don't cause the crime: police get sent to where the crime is.
-            The link is real, but it runs backwards.</p></div>
+        <span class="why-who">Backwards</span>
+        <h3>The arrow points the other way</h3>
+        <p>Towns with more police have more crime. The police don't cause the crime: police get sent to where the crime is.
+          The link is real, but it runs backwards.</p>
+      </li>
+      <li class="why-card" style="--c: var(--role-collider)">
+        <img src="https://play.causalblocks.com/img/cast/bouncer.svg" alt="" width="240" height="260" loading="lazy">
+        <span class="why-who">The Doorman</span>
+        <h3>Collider: only looking at some people</h3>
+        <p>A club's bouncer lets you in if you're rich <i>or</i> good-looking. Inside, the rich people seem less good-looking.
+          Out in the town there's no link at all. Only looking at who got in made one up.</p>
+      </li>
+      <li class="why-card" style="--c: var(--role-mediator)">
+        <img src="https://play.causalblocks.com/img/cast/mediator.svg" alt="" width="240" height="260" loading="lazy">
+        <span class="why-who">Messenger Boy</span>
+        <h3>Mediator: how a real cause travels</h3>
+        <p>It isn't a trick. Revision club helps you understand the topic, and understanding helps you pass.
+          The effect is real, and the mediator carries it. Stop it and the effect stops too.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="why-find" aria-labelledby="find-title">
+    <h2 id="find-title">So how do you find out what really causes what?</h2>
+    <div class="why-steps">
+      <div class="why-step">
+        <span class="why-num" aria-hidden="true">1</span>
+        <h3>If you can, do an experiment</h3>
+        <p>The fairest test is to pick a <b>random</b> half of people, change one thing for them (say, send them to revision club),
+          and compare them with everyone else. Because the groups were picked at random, nothing else is different between them.
+          If the result changes, you've found a cause.</p>
       </div>
-      <div class="why-card" style="--c: var(--role-collider)">
-        <img src="https://play.causalblocks.com/img/cast/bouncer.svg" alt="" width="80" height="87">
-        <div><h3>Collider: only looking at some people</h3>
-          <p>A club's bouncer lets you in if you're rich <i>or</i> good-looking. Inside, the rich people seem less good-looking.
-            Out in the town there's no link at all. Only looking at who got in made one up.</p></div>
-      </div>
-      <div class="why-card" style="--c: var(--role-mediator)">
-        <img src="https://play.causalblocks.com/img/cast/mediator.svg" alt="" width="80" height="87">
-        <div><h3>Mediator: how a real cause travels</h3>
-          <p>It isn't a trick. Revision club helps you understand the topic, and understanding helps you pass.
-            The effect is real, and the mediator carries it. Stop it and the effect stops too.</p></div>
+      <div class="why-step">
+        <span class="why-num" aria-hidden="true">2</span>
+        <h3>If you can't, draw a map</h3>
+        <p>Often you can't experiment. You can't make half the world's summers hotter. So you draw your best guess as boxes and arrows,
+          where each arrow means "this causes that". Scientists call this a <b>causal diagram</b> (or a DAG). Then you make a
+          <b>fair comparison</b>: compare hot days with hot days, so the weather can't fool you. That's called <b>controlling for</b> the weather.</p>
       </div>
     </div>
+    <p class="why-catch">The catch is knowing what to hold fixed. Get it wrong and the answer gets worse, not better:</p>
+    <ul class="why-fixed">
+      <li style="--c: var(--role-confounder)"><img src="https://play.causalblocks.com/img/cast/confounder.svg" alt="" width="240" height="260" loading="lazy">
+        <div><span class="role-tag" style="--c: var(--role-confounder)">Confounder</span><strong class="yes">Yes.</strong> Then it can't fool you.</div></li>
+      <li style="--c: var(--role-mediator)"><img src="https://play.causalblocks.com/img/cast/mediator.svg" alt="" width="240" height="260" loading="lazy">
+        <div><span class="role-tag" style="--c: var(--role-mediator)">Mediator</span><strong class="no">No.</strong> You'd block the real effect.</div></li>
+      <li style="--c: var(--role-collider)"><img src="https://play.causalblocks.com/img/cast/bouncer.svg" alt="" width="240" height="260" loading="lazy">
+        <div><span class="role-tag" style="--c: var(--role-collider)">Collider</span><strong class="never">Never.</strong> You'd make up a link that isn't there.</div></li>
+    </ul>
+    <p class="why-catch">The numbers can't tell you which character is which. Your map can. That's why you draw it first.</p>
+  </section>
 
-    <h2>So how do you find out what really causes what?</h2>
-    <h3>If you can, do an experiment</h3>
-    <p>The fairest test is to pick a <b>random</b> half of people, change one thing for them (say, send them to revision club),
-      and compare them with everyone else. Because the groups were picked at random, nothing else is different between them.
-      If the result changes, you've found a cause.</p>
-    <h3>If you can't, draw a map</h3>
-    <p>Often you can't experiment. You can't make half the world's summers hotter. So you draw your best guess as boxes and arrows,
-      where each arrow means "this causes that". Scientists call this a <b>causal diagram</b> (or a DAG). Then you make a
-      <b>fair comparison</b>: compare hot days with hot days, so the weather can't fool you. That's called <b>controlling for</b> the weather.</p>
-    <p>The catch is knowing what to hold fixed. Get it wrong and the answer gets worse, not better:</p>
-    <div class="table-scroll">
-      <table class="roles">
-        <thead><tr><th>If it's…</th><th>Hold it fixed?</th></tr></thead>
-        <tbody>
-          <tr><td><span class="role-tag" style="--c: var(--role-confounder)">Confounder</span></td><td><b>Yes.</b> Then it can't fool you.</td></tr>
-          <tr><td><span class="role-tag" style="--c: var(--role-mediator)">Mediator</span></td><td><b>No.</b> You'd block the real effect.</td></tr>
-          <tr><td><span class="role-tag" style="--c: var(--role-collider)">Collider</span></td><td><b>Never.</b> You'd make up a link that isn't there.</td></tr>
-        </tbody>
-      </table>
+  <section class="why-matters" aria-labelledby="matters-title">
+    <div class="why-text">
+      <h2 id="matters-title">Why it matters</h2>
+      <p>Headlines, adverts and even school decisions are full of claims like "pupils who eat breakfast get better grades".
+        Is it the breakfast, or something else about those pupils? Asking <b>"what else could cause this?"</b> is one of the most
+        useful habits you can have in a world full of numbers. Real researchers use exactly these ideas, with tools like
+        <a href="https://www.pywhy.org/dowhy/">DoWhy</a>.</p>
     </div>
-    <p>The numbers can't tell you which character is which. Your map can. That's why you draw it first.</p>
+    <div class="why-try">
+      <h2>Try it yourself</h2>
+      <a class="door play" href="https://play.causalblocks.com"><span class="door-peek" aria-hidden="true"><img src="https://play.causalblocks.com/img/cast/cause.svg" alt="" width="240" height="260" loading="lazy"></span><span class="door-icon" aria-hidden="true">▶</span><strong>Play the game</strong><span>Read the headline, draw your map and catch the culprit.</span></a>
+    </div>
+  </section>
 
-    <h2>Why it matters</h2>
-    <p>Headlines, adverts and even school decisions are full of claims like "pupils who eat breakfast get better grades".
-      Is it the breakfast, or something else about those pupils? Asking <b>"what else could cause this?"</b> is one of the most
-      useful habits you can have in a world full of numbers. Real researchers use exactly these ideas, with tools like
-      <a href="https://www.pywhy.org/dowhy/">DoWhy</a>.</p>
+  <section class="why-reading band" aria-labelledby="reading-title">
+    <h2 id="reading-title">Want to go further?</h2>
+    <p class="why-lede">Reading for older students and teachers.</p>
+      <ul class="reading">
+        <li>
+          <a href="http://bayes.cs.ucla.edu/WHY/">The Book of Why</a>
+          <span class="by">Judea Pearl and Dana Mackenzie, 2018</span>
+          <span class="why">The best place to start. A non-technical history and explanation of causal thinking from the person who formalised much of it.</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.1177/2515245917745629">Thinking Clearly About Correlations and Causation</a>
+          <span class="by">Julia Rohrer, 2018, <i>Advances in Methods and Practices in Psychological Science</i></span>
+          <span class="why">A short, readable paper on causal graphs for observational data. Good for a single sitting.</span>
+        </li>
+        <li>
+          <a href="https://theeffectbook.net/">The Effect</a>
+          <span class="by">Nick Huntington-Klein, 2021 <span class="free">Free online</span></span>
+          <span class="why">A friendly textbook on research design and causal inference, with causal graphs throughout.</span>
+        </li>
+        <li>
+          <a href="https://mixtape.scunning.com/">Causal Inference: The Mixtape</a>
+          <span class="by">Scott Cunningham, 2021 <span class="free">Free online</span></span>
+          <span class="why">An economist's introduction, with code in R, Stata and Python.</span>
+        </li>
+        <li>
+          <a href="https://miguelhernan.org/whatifbook">Causal Inference: What If</a>
+          <span class="by">Miguel Hernán and James Robins, 2020 <span class="free">Free online</span></span>
+          <span class="why">The standard text from epidemiology. More formal, and very clear.</span>
+        </li>
+        <li>
+          <a href="https://xcelab.net/rm/">Statistical Rethinking</a>
+          <span class="by">Richard McElreath, 2nd edition, 2020</span>
+          <span class="why">A statistics course that puts causal graphs at its centre. The recorded lectures are free.</span>
+        </li>
+        <li>
+          <a href="https://www.bradyneal.com/causal-inference-course">Introduction to Causal Inference</a>
+          <span class="by">Brady Neal <span class="free">Free course</span></span>
+          <span class="why">Lecture videos and notes, from the machine-learning side of the field.</span>
+        </li>
+        <li>
+          <a href="https://www.dagitty.net/">DAGitty</a>
+          <span class="by">Johannes Textor and colleagues <span class="free">Free tool</span></span>
+          <span class="why">Draw a causal graph in the browser and get the adjustment sets. The academic standard.</span>
+        </li>
+        <li>
+          <a href="https://tylervigen.com/spurious-correlations">Spurious Correlations</a>
+          <span class="by">Tyler Vigen</span>
+          <span class="why">Hundreds of real correlations with no causal link at all. A good reminder, and funny.</span>
+        </li>
+      </ul>
+  </section>
 
-    <h2>Try it yourself</h2>
-    <ul class="why-try">
-      <li><a href="https://play.causalblocks.com"><b>Play the game</b></a>: read the headline, draw your map and catch the culprit.</li>
-    </ul>
+  <section class="school band why-contact" aria-labelledby="contact">
+    <div>
+      <h2 id="contact">Get in touch</h2>
+      <p>Causal Blocks is made by George Lindley. I'd like to hear from you if you:</p>
+      <ul class="why-reasons">
+        <li>teach (at any level) and would like to use it with your students,</li>
+        <li>have a dataset or example that would make a good lesson,</li>
+        <li>want to collaborate on teaching causal thinking, or have ideas for what it should do next.</li>
+      </ul>
+    </div>
+      <dl class="contact">
+        <dt>Email</dt>
+        <dd><a href="mailto:george.j.lindley+causalblocks@gmail.com">george.j.lindley+causalblocks@gmail.com</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/georgelindley/">linkedin.com/in/georgelindley</a></dd>
+        <dt>Website</dt>
+        <dd><a href="https://georgelindley.com/">georgelindley.com</a></dd>
+        <dt>Code</dt>
+        <dd><a href="https://github.com/george-lindley/causal-blocks">github.com/george-lindley/causal-blocks</a>.
+          Bugs and suggestions are welcome as issues there.</dd>
+      </dl>
+  </section>
 
-    <details class="why-more">
-      <summary>Want to go further? Reading for older students and teachers</summary>
-    <ul class="reading">
-      <li>
-        <a href="http://bayes.cs.ucla.edu/WHY/">The Book of Why</a>
-        <span class="by">Judea Pearl and Dana Mackenzie, 2018</span>
-        <span class="why">The best place to start. A non-technical history and explanation of causal thinking from the person who formalised much of it.</span>
-      </li>
-      <li>
-        <a href="https://doi.org/10.1177/2515245917745629">Thinking Clearly About Correlations and Causation</a>
-        <span class="by">Julia Rohrer, 2018, <i>Advances in Methods and Practices in Psychological Science</i></span>
-        <span class="why">A short, readable paper on causal graphs for observational data. Good for a single sitting.</span>
-      </li>
-      <li>
-        <a href="https://theeffectbook.net/">The Effect</a>
-        <span class="by">Nick Huntington-Klein, 2021 <span class="free">Free online</span></span>
-        <span class="why">A friendly textbook on research design and causal inference, with causal graphs throughout.</span>
-      </li>
-      <li>
-        <a href="https://mixtape.scunning.com/">Causal Inference: The Mixtape</a>
-        <span class="by">Scott Cunningham, 2021 <span class="free">Free online</span></span>
-        <span class="why">An economist's introduction, with code in R, Stata and Python.</span>
-      </li>
-      <li>
-        <a href="https://miguelhernan.org/whatifbook">Causal Inference: What If</a>
-        <span class="by">Miguel Hernán and James Robins, 2020 <span class="free">Free online</span></span>
-        <span class="why">The standard text from epidemiology. More formal, and very clear.</span>
-      </li>
-      <li>
-        <a href="https://xcelab.net/rm/">Statistical Rethinking</a>
-        <span class="by">Richard McElreath, 2nd edition, 2020</span>
-        <span class="why">A statistics course that puts causal graphs at its centre. The recorded lectures are free.</span>
-      </li>
-      <li>
-        <a href="https://www.bradyneal.com/causal-inference-course">Introduction to Causal Inference</a>
-        <span class="by">Brady Neal <span class="free">Free course</span></span>
-        <span class="why">Lecture videos and notes, from the machine-learning side of the field.</span>
-      </li>
-      <li>
-        <a href="https://www.dagitty.net/">DAGitty</a>
-        <span class="by">Johannes Textor and colleagues <span class="free">Free tool</span></span>
-        <span class="why">Draw a causal graph in the browser and get the adjustment sets. The academic standard.</span>
-      </li>
-      <li>
-        <a href="https://tylervigen.com/spurious-correlations">Spurious Correlations</a>
-        <span class="by">Tyler Vigen</span>
-        <span class="why">Hundreds of real correlations with no causal link at all. A good reminder, and funny.</span>
-      </li>
-    </ul>
-
-    </details>
-
-    <h2 id="contact">Get in touch</h2>
-    <p>Causal Blocks is made by George Lindley. I'd like to hear from you if you:</p>
-    <ul>
-      <li>teach (at any level) and would like to use it with your students,</li>
-      <li>have a dataset or example that would make a good lesson,</li>
-      <li>want to collaborate on teaching causal thinking, or have ideas for what it should do next.</li>
-    </ul>
-    <dl class="contact">
-      <dt>Email</dt>
-      <dd><a href="mailto:george.j.lindley+causalblocks@gmail.com">george.j.lindley+causalblocks@gmail.com</a></dd>
-      <dt>LinkedIn</dt>
-      <dd><a href="https://www.linkedin.com/in/georgelindley/">linkedin.com/in/georgelindley</a></dd>
-      <dt>Website</dt>
-      <dd><a href="https://georgelindley.com/">georgelindley.com</a></dd>
-      <dt>Code</dt>
-      <dd><a href="https://github.com/george-lindley/causal-blocks">github.com/george-lindley/causal-blocks</a>.
-        Bugs and suggestions are welcome as issues there.</dd>
-    </dl>
-  </article>
-
-  <footer>
+  <footer class="band">
     <p class="foot-links">
       <a href="https://play.causalblocks.com">Play</a>
       <a href="about.html">Why causation</a>
@@ -182,6 +220,7 @@
       <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, nothing personal.</p>
   </footer>
 </div>
+<script type="module" src="js/top.js"></script>
 <script data-goatcounter="https://causalblocks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

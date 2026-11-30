@@ -12,12 +12,12 @@ html { overflow-x: clip; }
 /* A band: a section's background painted the page's whole width, its content left where it is. */
 .band { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); }
 /* The page's edge: the header, the family's heading and cards start here, just inside the stage's curtains. */
-.wrap { --edge: max(20px, 4vw); }
+.wrap { --gutter: max(20px, 4vw); }
 /* The header stays at the top across the whole width; Play is always a tap away. At the top of the page it sits on
    the stage, between the curtains, with no bar of its own (it takes no room: the stage runs up behind it, --top-h
    tall, set by taste.js); scroll down and it frosts over, a bar again. */
 .top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw); margin-bottom: calc(-1 * var(--top-h, 0px));
-  padding-inline: var(--edge); background: rgba(255, 255, 255, 0.82);
+  padding-inline: var(--gutter); background: rgba(255, 255, 255, 0.82);
   -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; }
 @supports (animation-timeline: scroll()) {
   .top { animation: top-frost linear both; animation-timeline: scroll(); animation-range: 0 120px; }
@@ -35,7 +35,7 @@ html { overflow-x: clip; }
 }
 .hero-stage { position: absolute; inset: 0; max-width: var(--page); margin-inline: auto; }
 /* A puppet theatre, for the puppet master: small curtains drawn back at the two edges, and a spotlight on the stage. */
-.hero-scene { --curtain: calc(var(--edge) - 10px); }
+.hero-scene { --curtain: calc(var(--gutter) - 10px); }
 .hero-scene::before, .hero-scene::after { content: ""; position: absolute; top: calc(-1 * var(--top-h, 0px)); bottom: 0; width: var(--curtain); z-index: 1;
   background: repeating-linear-gradient(90deg, #a8323a 0 10px, #c9474a 10px 26px, #b73b40 26px 34px); }
 .hero-scene::before { left: 0; border-right: 3px solid var(--ink); border-radius: 0 0 100% 0 / 0 0 55% 0; }
@@ -100,13 +100,13 @@ html { overflow-x: clip; }
 .family { --band: #faf6ee; padding-block: clamp(36px, 5vw, 60px); }
 .wrap > .family { margin-block: 0; }
 /* The heading lines up with the cards, and with the logo above: all three run the full width. */
-.family h2 { margin-inline: calc(50% - 50vw); padding-inline: var(--edge); }
+.family h2 { margin-inline: calc(50% - 50vw); padding-inline: var(--gutter); }
 /* Two rows of six, across the whole page. Narrower, the two rows scroll sideways, a card and a bit showing. */
-.family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px var(--edge) 10px; display: grid;
+.family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px var(--gutter) 10px; display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1100px) {
   .family ul { grid-template-columns: repeat(6, clamp(150px, 40vw, 210px)); overflow-x: auto; scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--edge); scrollbar-width: thin; }
+    scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
   .family .member { scroll-snap-align: start; }
 }
 .member { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 12px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); }
