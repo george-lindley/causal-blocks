@@ -9,6 +9,17 @@
    centre line (--page: the .wrap's width). */
 html { overflow-x: clip; }
 .wrap { --page: 1240px; }
+/* A band: a section's background painted the page's whole width, its content left where it is. */
+.band { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); }
+/* The header stays at the top, frosted, across the whole width; Play is always a tap away. */
+.top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw);
+  padding-inline: calc(max(0px, (100vw - var(--page)) / 2) + max(16px, 3vw)); background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+@supports (animation-timeline: scroll()) {
+  .top { animation: top-line linear both; animation-timeline: scroll(); animation-range: 0 40px; }
+  @keyframes top-line { to { border-bottom-color: var(--line); } }
+}
+.wrap > .hero { margin-bottom: 0; }
 .hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); border-block: 1px solid var(--line); }
 .hero-scene {
   position: relative; height: clamp(220px, 34vw, 400px);
@@ -41,7 +52,11 @@ html { overflow-x: clip; }
 .big-button:active { transform: translateY(1px); }
 
 /* The taste: one small puzzle to solve on the page */
-.taste { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px 40px; align-items: center; padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line); border-radius: 22px; }
+/* On the game's own dotted board, the page's whole width. */
+.taste { margin-inline: calc(50% - 50vw); padding-inline: calc(max(0px, (100vw - var(--page)) / 2) + max(16px, 3vw)); background-color: #f6f8fa; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 24px 48px; align-items: center;
+  padding-block: clamp(36px, 6vw, 72px); background-image: radial-gradient(var(--grid) 1.2px, transparent 1.3px); background-size: 24px 24px; }
+.wrap > .taste { margin-block: 0; }
+.taste h2 { font-size: clamp(30px, 3.8vw, 44px) !important; }
 @media (max-width: 860px) {
   .taste { grid-template-columns: minmax(0, 1fr); }
   .taste-result { min-height: 0; }
@@ -51,7 +66,7 @@ html { overflow-x: clip; }
 .taste-result.won { color: var(--good); }
 .taste-result.nope { color: var(--mistake); }
 .taste-result img { width: 64px; height: auto; vertical-align: middle; margin-right: 8px; float: left; }
-.taste-board { max-width: 520px; width: 100%; justify-self: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.taste-board { max-width: 640px; width: 100%; justify-self: center; background: #fff; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); }
 #taste { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none;
   background-color: var(--surface); background-image: radial-gradient(var(--grid) 1.1px, transparent 1.2px); background-size: 22px 22px; }
 #taste .together { fill: none; stroke: #f1b40f; stroke-width: 6; stroke-dasharray: 2 10; stroke-linecap: round; transition: opacity 0.8s; }
@@ -60,6 +75,8 @@ html { overflow-x: clip; }
 .link-button { font: 600 15px var(--font-ui); background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
 /* Meet the family: twelve, six to a line (the eight, then the reporter, the expert, Otto and The Crowd). No role line under the names: the name is the title. */
+.family { --band: #faf6ee; padding-block: clamp(36px, 5vw, 60px); }
+.wrap > .family { margin-block: 0; }
 .family-sub { margin: 0; color: var(--muted); }
 /* Two rows of six, across the whole page. Narrower, the two rows scroll sideways, a card and a bit showing. */
 .family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px max(16px, 3vw) 10px; display: grid;
@@ -70,7 +87,26 @@ html { overflow-x: clip; }
   .family .member { scroll-snap-align: start; }
 }
 .member { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 12px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); }
-.member img { width: clamp(96px, 7vw, 132px); height: auto; }
+.member img { width: clamp(96px, 7vw, 132px); height: auto; transform-origin: 50% 100%; }
+.member { transition: transform 0.2s, box-shadow 0.2s; }
+.member:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(31, 41, 51, 0.1); }
+/* On hover, each character does their own thing. */
+.member:hover img { animation: m-bob 0.7s ease-in-out infinite alternate; }
+.member.cause:hover img { animation: m-lean 0.6s ease-in-out infinite alternate; }
+.member.effect:hover img { animation: m-jump 0.5s cubic-bezier(.3, 0, .5, 1) infinite alternate; }
+.member.confounder:hover img { animation: m-sway 1.2s ease-in-out infinite alternate; }
+.member.mediator:hover img { animation: m-dash 0.8s ease-in-out infinite alternate; }
+.member.bouncer:hover img { animation: m-nod 0.9s ease-in-out infinite alternate; }
+.member.wobble:hover img { animation: m-jiggle 0.12s linear infinite alternate; }
+.member.nudge:hover img { animation: m-lean 0.4s ease-in-out infinite alternate; }
+.member.crowd:hover img { animation: m-jump 0.35s ease-in-out infinite alternate; }
+@keyframes m-bob { to { transform: translateY(-6px); } }
+@keyframes m-lean { to { transform: rotate(8deg) translateX(6px); } }
+@keyframes m-jump { to { transform: translateY(-14px) scaleY(1.04); } }
+@keyframes m-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes m-dash { from { transform: translateX(-8px); } to { transform: translateX(10px) rotate(-4deg); } }
+@keyframes m-nod { to { transform: rotate(-4deg) translateY(2px); } }
+@keyframes m-jiggle { from { transform: translate(-2px, 1px) rotate(-3deg); } to { transform: translate(2px, -1px) rotate(3deg); } }
 @media (max-width: 600px) { .member strong { font-size: 18px; } }
 .member strong { font: 800 20px/1.1 var(--font-display); }
 .member span { font-size: 15px; color: var(--muted); }
@@ -90,13 +126,20 @@ html { overflow-x: clip; }
 
 /* Two doors (the worksheets door is off until they come back) */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
-.door { display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 18px; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+@media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); row-gap: 72px; } }
+.wrap > .doors { margin-top: 72px; }
+.door { position: relative; display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 18px; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .door:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(31, 41, 51, 0.1); border-color: #d3d9df; }
 .door-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2); font-size: 26px; }
 .door.play .door-icon { background: var(--ink); color: #fff; }
 .door strong { font: 800 26px/1.1 var(--font-display); }
 .door span:last-child { color: var(--muted); }
+/* A character peeking over each door's top edge, as blocks peek on the game's board: the top of them shows. */
+.door-peek { position: absolute; right: 28px; bottom: calc(100% - 2px); width: 110px; height: 66px; overflow: hidden; pointer-events: none; }
+.door-peek img { display: block; width: 110px; height: auto; transform: translateY(-4px); transition: transform 0.25s cubic-bezier(.3, 1.5, .5, 1); }
+.door.why .door-peek img { transform: translateY(6px); }
+.door:hover .door-peek img { transform: translateY(-14px); }
+.door.why:hover .door-peek img { transform: translateY(-2px); }
 
 /* The big advert for Causal Blocks Kids: a warm card, the words and a button, three of the family. */
 .kids { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 32px; align-items: center;
@@ -109,8 +152,8 @@ html { overflow-x: clip; }
 .kids-button:hover { background: var(--ink); color: #fff; }
 /* The kids' own first puzzle, in the kids' game's ink: Biscuit and the post. */
 .kids-cast { display: flex; justify-content: center; min-width: 0; text-decoration: none; color: inherit; }
-/* A retro handheld: a cream shell, a dark bezel round the screen, a cross pad, two round buttons, two pills and a
-   speaker. Our own shapes and colours (the cast's orange and blue), no console maker's. */
+/* A retro handheld: a cream shell, a dark bezel round the screen, a cross pad, two round buttons and a
+   speaker (no start or select: too like the real thing). Our own shapes and colours (the cast's orange and blue), no console maker's. */
 .handheld { --shell: #ebe4d3; --shell-edge: #cfc6b0; --bezel: #4a5160; --hh-ink: #1c1f26;
   width: min(100%, 400px); padding: 22px 22px 26px; background: var(--shell); border-radius: 22px 22px 64px 22px;
   box-shadow: inset 0 -6px 0 var(--shell-edge), inset 0 2px 0 #fffaf0, 0 14px 30px rgba(0, 0, 0, 0.18); border: 2px solid var(--hh-ink);
@@ -132,20 +175,29 @@ html { overflow-x: clip; }
 .hh-ab b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--role-confounder, #1e90ff);
   border: 2px solid var(--hh-ink); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25); font: 900 14px var(--font-ui); color: #fff; }
 .hh-ab b:last-child { background: var(--role-treatment, #ff8a1f); transform: translateY(-14px); }
-.hh-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 4px 0 40px; }
-.hh-pills { display: flex; gap: 14px; transform: rotate(-24deg); }
-.hh-pills i { display: block; width: 42px; height: 11px; border-radius: 8px; background: #8c8676; }
+.hh-bottom { display: flex; justify-content: flex-end; align-items: flex-end; padding: 14px 4px 0 40px; }
 .hh-speaker { display: flex; gap: 7px; transform: rotate(-24deg); margin-right: 6px; }
 .hh-speaker i { width: 6px; height: 42px; border-radius: 4px; background: var(--shell-edge); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
 @media (max-width: 860px) { .handheld { width: min(100%, 320px); } }
 @media (prefers-reduced-motion: reduce) { .handheld { transition: none; } .kids-cast:hover .handheld { transform: none; } }
 
 /* What you didn't learn at school */
-.school { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+/* The ending: what you didn't learn at school and the footer, on one ink band. */
+.school, .wrap > footer { --band: var(--ink); color: #e6eaee; }
+.wrap > .school { margin: 56px 0 0; }
+.school { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 32px; padding-block: clamp(36px, 5vw, 56px) 28px; }
+.school h2 { color: #fff; }
+.school li span { color: #aab4be !important; }
+.school a, .wrap > footer a { color: #fff; text-decoration-color: var(--role-treatment); }
+.wrap > footer { border-top: 1px solid #3a4652; color: #aab4be; padding-bottom: 48px; }
+.wrap > footer .foot-links { color: #fff; }
 @media (max-width: 860px) { .school { grid-template-columns: minmax(0, 1fr); } }
 .school h2 { font-size: 26px; }
 .school p { margin: 0; }
 .school ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: center; }
 .school li a { font-weight: 700; }
 .school li span { display: block; font-size: 15px; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .big-button, .door { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .big-button, .door, .member, .door-peek img { transition: none; }
+  .member:hover, .member:hover img { transform: none; animation: none !important; }
+}
