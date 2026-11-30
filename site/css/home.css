@@ -208,7 +208,7 @@ html { overflow-x: clip; }
 .member.crowd { --c: #45cfe6; }
 .more { margin: 8px 0 0; font: 700 17px var(--font-ui); }
 
-/* Two doors (the worksheets door is off until they come back) */
+/* Two doors */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); row-gap: 72px; } }
 .wrap > .doors { margin-top: 72px; }
