@@ -179,9 +179,9 @@ html { overflow-x: clip; }
 .member.bystander:is(:hover, .play) .a-note.n3 { animation-delay: 1.2s; }
 @keyframes b-note { 0% { opacity: 0; transform: translate(-6px, 30px) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -34px) scale(1); } }
 /* Noah Lott wags his finger. */
-.m-art .a-finger { transform-origin: 156px 128px; }
-.member.expert:is(:hover, .play) .a-finger { animation: e-wag 0.35s ease-in-out infinite alternate; }
-@keyframes e-wag { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+/* Noah Lott, hands behind his back, turns side to side on his feet. */
+.member.expert:is(:hover, .play) .m-art { animation: e-sway 0.7s ease-in-out infinite alternate; }
+@keyframes e-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 /* Otto Complete types in his speech bubble. */
 .member.otto:is(:hover, .play) .a-dot { animation: o-dot 1.2s ease-in-out infinite; }
 .member.otto:is(:hover, .play) .a-dot.d2 { animation-delay: 0.2s; }

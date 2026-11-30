@@ -16,7 +16,7 @@
 .timetable li.tt-gap { border: 2px dashed var(--accent); background: var(--warn-bg); }
 .tt-gap b { color: var(--accent); font: 400 24px/1 var(--font-display) !important; }
 .tt-gap span { font-weight: 700; }
-.tt-gap i { font: 800 12px var(--font-ui) !important; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); text-align: right; max-width: 9ch; line-height: 1.2; }
+.tt-gap i { font: 800 12px var(--font-ui) !important; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); text-align: right; width: min-content; line-height: 1.25; }
 .tt-peek { position: absolute; right: -30px; top: -64px; width: 100px; height: auto; transform: rotate(5deg); }
 @media (max-width: 860px) { .timetable { width: calc(100% - 24px); } .tt-peek { right: -10px; width: 80px; top: -52px; } }
 @media (max-width: 480px) { .timetable li { grid-template-columns: minmax(0, 1fr) auto; } .timetable li b { grid-column: 1 / -1; } }
