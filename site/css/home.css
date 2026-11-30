@@ -44,7 +44,9 @@ html { overflow-x: clip; }
    height under the feet, hence the negative bottom); it's also the break before the puzzle. */
 .hero-scene { background: linear-gradient(#dfe6ee, #edf1f5); background-origin: border-box; border-bottom: 3px solid var(--ink); }
 @media (max-width: 760px) { .hero { border-bottom: 1px solid var(--line); } }
-.hero-scene img { position: absolute; bottom: 12px; height: auto; }
+.hero-scene img, .hero-scene svg { position: absolute; bottom: 12px; height: auto; }
+.hero-scene svg { aspect-ratio: 240 / 260; overflow: visible; }
+.hero-scene .eye-p { transition: transform 0.12s ease-out; }
 .hero-scene .hero-shadow { left: 72%; bottom: -5%; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
 .hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: -6.4%; }
 .hero-scene .hero-cause { right: 32%; }
