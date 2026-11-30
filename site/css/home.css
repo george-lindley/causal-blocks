@@ -11,9 +11,9 @@ html { overflow-x: clip; }
 .wrap { --page: 1240px; }
 /* A band: a section's background painted the page's whole width, its content left where it is. */
 .band { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); }
-/* The header stays at the top, frosted, across the whole width; Play is always a tap away. */
+/* The header stays at the top, frosted, across the whole width (logo at the left edge, like the family's cards); Play is always a tap away. */
 .top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw);
-  padding-inline: calc(max(0px, (100vw - var(--page)) / 2) + max(16px, 3vw)); background: rgba(255, 255, 255, 0.82);
+  padding-inline: max(16px, 3vw); background: rgba(255, 255, 255, 0.82);
   -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 @supports (animation-timeline: scroll()) {
   .top { animation: top-line linear both; animation-timeline: scroll(); animation-range: 0 40px; }
@@ -77,7 +77,8 @@ html { overflow-x: clip; }
 /* Meet the family: twelve, six to a line (the eight, then the reporter, the expert, Otto and The Crowd). No role line under the names: the name is the title. */
 .family { --band: #faf6ee; padding-block: clamp(36px, 5vw, 60px); }
 .wrap > .family { margin-block: 0; }
-.family-sub { margin: 0; color: var(--muted); }
+/* The heading lines up with the cards, and with the logo above: all three run the full width. */
+.family h2 { margin-inline: calc(50% - 50vw); padding-inline: max(16px, 3vw); }
 /* Two rows of six, across the whole page. Narrower, the two rows scroll sideways, a card and a bit showing. */
 .family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px max(16px, 3vw) 10px; display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
