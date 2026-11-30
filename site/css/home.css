@@ -11,36 +11,42 @@ html { overflow-x: clip; }
 .wrap { --page: 1240px; }
 /* A band: a section's background painted the page's whole width, its content left where it is. */
 .band { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); }
-/* The header stays at the top, frosted, across the whole width (logo at the left edge, like the family's cards); Play is always a tap away. */
-.top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw);
-  padding-inline: max(16px, 3vw); background: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+/* The page's edge: the header, the family's heading and cards start here, just inside the stage's curtains. */
+.wrap { --edge: max(20px, 4vw); }
+/* The header stays at the top across the whole width; Play is always a tap away. At the top of the page it sits on
+   the stage, between the curtains, with no bar of its own (it takes no room: the stage runs up behind it, --top-h
+   tall, set by taste.js); scroll down and it frosts over, a bar again. */
+.top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw); margin-bottom: calc(-1 * var(--top-h, 0px));
+  padding-inline: var(--edge); background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; }
 @supports (animation-timeline: scroll()) {
-  .top { animation: top-line linear both; animation-timeline: scroll(); animation-range: 0 40px; }
-  @keyframes top-line { to { border-bottom-color: var(--line); } }
+  .top { animation: top-frost linear both; animation-timeline: scroll(); animation-range: 0 120px; }
+  @keyframes top-frost {
+    from { background: rgba(255, 255, 255, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    to { border-bottom-color: var(--line); }
+  }
 }
-.wrap > .hero { margin-bottom: 0; }
-.hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); border-block: 1px solid var(--line); }
+.wrap > .hero { margin-block: 0; }
+.hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); border-bottom: 1px solid var(--line); }
 .hero-scene {
-  position: relative; height: clamp(220px, 34vw, 400px);
+  position: relative; height: calc(clamp(220px, 34vw, 400px) + var(--top-h, 0px)); border-top: var(--top-h, 0px) solid transparent; box-sizing: border-box;
   /* A wall, and a floor to stand on. */
   background: linear-gradient(to top, #e8ecf0 0 12px, transparent 12px), linear-gradient(#e3ebf2, #f6f8fa 70%);
 }
 .hero-stage { position: absolute; inset: 0; max-width: var(--page); margin-inline: auto; }
 /* A puppet theatre, for the puppet master: small curtains drawn back at the two edges, and a spotlight on the stage. */
-.hero-scene { --curtain: clamp(28px, 5vw, 110px); }
-.hero-scene::before, .hero-scene::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--curtain); z-index: 1;
+.hero-scene { --curtain: calc(var(--edge) - 10px); }
+.hero-scene::before, .hero-scene::after { content: ""; position: absolute; top: calc(-1 * var(--top-h, 0px)); bottom: 0; width: var(--curtain); z-index: 1;
   background: repeating-linear-gradient(90deg, #a8323a 0 10px, #c9474a 10px 26px, #b73b40 26px 34px); }
 .hero-scene::before { left: 0; border-right: 3px solid var(--ink); border-radius: 0 0 100% 0 / 0 0 55% 0; }
 .hero-scene::after { right: 0; border-left: 3px solid var(--ink); border-radius: 0 0 0 100% / 0 0 0 55%; }
 /* The boards, and a spotlight on the two in front: a soft cone from above and its pool on the floor, drawn on the
    stage so it follows them at any width. */
-.hero-scene { background: linear-gradient(to top, #d9c7a8 0 12px, transparent 12px), linear-gradient(#dfe6ee, #f6f8fa 75%); }
+.hero-scene { background: linear-gradient(to top, #d9c7a8 0 12px, transparent 12px), linear-gradient(#dfe6ee, #f6f8fa 75%); background-origin: border-box; }
 .hero-stage { --spot: 72%; background:
   radial-gradient(ellipse 26% 8% at var(--spot) calc(100% - 8px), rgba(255, 233, 180, 0.95), transparent 70%),
   conic-gradient(from 170deg at var(--spot) -10%, transparent 0deg, rgba(255, 244, 214, 0.7) 4deg 16deg, transparent 20deg); }
 @media (max-width: 760px) {
-  .hero-scene::before, .hero-scene::after { width: 18px; }
   .hero-stage { --spot: 50%; }
 }
 .hero-scene img { position: absolute; bottom: 12px; height: auto; }
@@ -48,7 +54,7 @@ html { overflow-x: clip; }
 .hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: 14px; }
 .hero-scene .hero-cause { right: 35%; }
 .hero-scene .hero-effect { left: 79%; }
-.hero-copy { position: absolute; left: calc(max(0px, (100% - var(--page)) / 2) + clamp(18px, 4vw, 48px)); top: 50%; transform: translateY(-50%); width: min(48%, 560px); display: grid; gap: 20px; justify-items: start; }
+.hero-copy { position: absolute; left: calc(max(0px, (100% - var(--page)) / 2) + clamp(18px, 4vw, 48px)); top: calc(50% + var(--top-h, 0px) / 2); transform: translateY(-50%); width: min(48%, 560px); display: grid; gap: 20px; justify-items: start; }
 .hero h1 { margin: 0; font: 800 clamp(28px, 3.7vw, 46px)/1.05 var(--font-display); text-wrap: balance; }
 .hero h1 span { display: block; color: var(--accent); }
 @media (max-width: 760px) {
@@ -94,13 +100,13 @@ html { overflow-x: clip; }
 .family { --band: #faf6ee; padding-block: clamp(36px, 5vw, 60px); }
 .wrap > .family { margin-block: 0; }
 /* The heading lines up with the cards, and with the logo above: all three run the full width. */
-.family h2 { margin-inline: calc(50% - 50vw); padding-inline: max(16px, 3vw); }
+.family h2 { margin-inline: calc(50% - 50vw); padding-inline: var(--edge); }
 /* Two rows of six, across the whole page. Narrower, the two rows scroll sideways, a card and a bit showing. */
-.family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px max(16px, 3vw) 10px; display: grid;
+.family ul { list-style: none; margin: 14px calc(50% - 50vw) 6px; padding: 4px var(--edge) 10px; display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1100px) {
   .family ul { grid-template-columns: repeat(6, clamp(150px, 40vw, 210px)); overflow-x: auto; scroll-snap-type: x mandatory;
-    scroll-padding-inline: max(16px, 3vw); scrollbar-width: thin; }
+    scroll-padding-inline: var(--edge); scrollbar-width: thin; }
   .family .member { scroll-snap-align: start; }
 }
 .member { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 12px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c); }
