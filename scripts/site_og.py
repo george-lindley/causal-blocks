@@ -17,6 +17,7 @@ PAGES = {
     "home": ("Correlation?", "Find out who's really behind it."),
     "why": ("Correlation isn't causation.", "So what is?"),
     "curriculum": ("The curriculum.", "What school leaves out."),
+    "teaching": ("Causality in school.", "The case for teaching it."),
 }
 LOGO = "".join(f'<rect x="{x}" y="{y}" width="26" height="26" rx="6" fill="{c}" stroke="{INK}" stroke-width="2.6"/>'
                for c, x, y in (("#ff8a1f", 2, 2), ("#1e90ff", 32, 2), ("#a24bd8", 2, 32), ("#00b386", 32, 32)))

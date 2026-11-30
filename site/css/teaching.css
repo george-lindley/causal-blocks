@@ -1,0 +1,74 @@
+/* Why teach it: the case for causality in school. The opening band and the lede from about.css; a timetable with the
+   gap in it; what school teaches now; Pearl's words on the ink band; the classroom trials; the prizes; what it'd take. */
+.wrap > section { margin-block: 0; }
+
+/* The timetable: the about page's newspaper, turned into a school's week, the missing lesson dashed in orange. */
+.timetable { position: relative; margin: 0; justify-self: center; width: min(100%, 500px); padding: 22px 26px 20px; background: #fffdf7;
+  border: 2px solid var(--ink); border-radius: 6px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(-1.5deg); }
+.tt-head { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font: 400 28px/1 var(--font-display); display: flex; justify-content: space-between; align-items: baseline; }
+.tt-head span { font: 700 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.timetable ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.timetable li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.timetable li b { font: 800 14px var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; }
+.timetable li span { font-size: 16px; }
+.timetable li i { font-style: normal; }
+.tt-yes { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--good-bg); color: var(--good); font-weight: 900; }
+.timetable li.tt-gap { border: 2px dashed var(--accent); background: var(--warn-bg); }
+.tt-gap b { color: var(--accent); font: 400 24px/1 var(--font-display) !important; }
+.tt-gap span { font-weight: 700; }
+.tt-gap i { font: 800 12px var(--font-ui) !important; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); text-align: right; max-width: 9ch; line-height: 1.2; }
+.tt-peek { position: absolute; right: -30px; top: -64px; width: 100px; height: auto; transform: rotate(5deg); }
+@media (max-width: 860px) { .timetable { width: calc(100% - 24px); } .tt-peek { right: -10px; width: 80px; top: -52px; } }
+@media (max-width: 480px) { .timetable li { grid-template-columns: minmax(0, 1fr) auto; } .timetable li b { grid-column: 1 / -1; } }
+
+/* What school teaches now: three columns, the last the gap. */
+.tc-now { padding-block: clamp(40px, 6vw, 80px); }
+.tc-three { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tc-three li { padding: 22px 24px; border: 1px solid var(--line); border-top: 5px solid var(--good); border-radius: 18px; background: #fff; }
+.tc-three li.tc-gap { border: 2px dashed var(--accent); background: var(--warn-bg); }
+.tc-three p { margin: 6px 0 0; font-size: 16px; }
+.tc-kicker, .tc-where { display: block; margin-bottom: 4px; font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); }
+.tc-gap .tc-kicker { color: var(--warn); }
+.tc-src { font-size: 14px !important; color: var(--muted); }
+.tc-src a { color: var(--muted); }
+@media (max-width: 900px) { .tc-three { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pearl, on the ink band. */
+.tc-quote { --band: var(--ink); color: #fff; padding-block: clamp(40px, 6vw, 72px); }
+.tc-quote blockquote { margin: 0; max-width: 900px; }
+.tc-quote blockquote > p { margin: 0 0 16px; font: 400 clamp(24px, 3vw, 38px)/1.2 var(--font-display); text-wrap: balance; }
+.tc-quote footer { margin: 0; padding: 0; border: 0; background: none; font-size: 16px; color: #aab4be; }
+.tc-quote footer::before, .tc-quote footer::after { display: none; }
+.tc-quote a { color: #ffb36b; }
+
+/* The trials: the two big ones with their numbers, then three smaller. */
+.tc-tried { padding-block: clamp(40px, 6vw, 80px); }
+.tc-evidence { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.tc-evidence li { grid-column: span 2; display: grid; align-content: start; gap: 6px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.tc-evidence li.tc-big { grid-column: span 3; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.tc-evidence p { margin: 0; font-size: 16px; }
+.tc-num { display: flex; align-items: baseline; gap: 12px; margin: 2px 0 6px !important; }
+.tc-num b { font: 400 clamp(40px, 5vw, 60px)/1 var(--font-display); color: var(--accent); }
+.tc-num b.tc-ctl { color: #9aa5ae; }
+.tc-num span { font: 800 16px var(--font-ui); color: var(--muted); }
+.tc-evidence .tc-src { margin-top: auto !important; padding-top: 8px; }
+@media (max-width: 1000px) { .tc-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tc-evidence li, .tc-evidence li.tc-big { grid-column: span 1; } .tc-evidence li.tc-big { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .tc-evidence { grid-template-columns: minmax(0, 1fr); } .tc-evidence li { grid-column: 1 / -1; } }
+
+/* The prizes: a line of years on the cream band. */
+.tc-decided { --band: #faf6ee; padding-block: clamp(40px, 6vw, 72px); }
+.tc-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
+.tc-line li { position: relative; padding: 18px 20px 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.tc-line li:last-child { border: 2px dashed var(--accent); background: var(--warn-bg); }
+.tc-year { display: block; font: 400 34px/1 var(--font-display); color: var(--accent); margin-bottom: 6px; }
+.tc-line strong { display: block; font: 800 17px var(--font-ui); }
+.tc-line p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 1000px) { .tc-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tc-line { grid-template-columns: minmax(0, 1fr); } }
+
+/* What it would take, and the ask. */
+.tc-take { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; padding-block: clamp(40px, 6vw, 80px); }
+.tc-ask { padding: 26px 28px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
+.tc-ask p { margin: 6px 0 18px; }
+@media (max-width: 860px) { .tc-take { grid-template-columns: minmax(0, 1fr); } }
+.wrap > footer { margin-top: 0; }
