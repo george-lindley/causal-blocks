@@ -326,3 +326,10 @@ html { overflow-x: clip; }
 .skill-list p { margin: 4px 0 0; font-size: 16px; }
 @media (max-width: 960px) { .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .skill-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* The curriculum, in brief: a thin band, Munger's idea and a button; the cards are on curriculum.html. */
+.teaser { --band: #faf6ee; display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: center; justify-content: space-between; padding-block: clamp(28px, 4vw, 44px); }
+.wrap > .teaser { margin-block: 0; }
+.teaser > div { flex: 1 1 520px; }
+.wrap .teaser h2 { margin-bottom: 6px; }
+.teaser p { margin: 0; font-size: 18px; max-width: 64ch; color: var(--muted); }

@@ -1,0 +1,30 @@
+/* The curriculum: the building blocks of causal thinking, a card each (the characters' drawings and hover moves come
+   from home.css, the opening band from about.css's look), grouped by what they do. */
+.wrap > section { margin-block: 0; }
+.cu-intro { --band: #eef3f7; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; padding-block: clamp(40px, 6vw, 80px); }
+.cu-intro h1 { margin: 0 0 16px; font: 800 clamp(32px, 4.4vw, 54px)/1.05 var(--font-display); text-wrap: balance; }
+.cu-intro h1 span { display: block; color: var(--accent); }
+.cu-intro .standfirst { margin: 0; font-size: 19px; max-width: 52ch; }
+.cu-lineup { width: 100%; height: auto; }
+@media (max-width: 860px) { .cu-intro { grid-template-columns: minmax(0, 1fr); } }
+
+.cu-group { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: 0 48px; align-items: start;
+  padding-block: clamp(36px, 5vw, 56px); border-top: 1px solid var(--line); }
+.cu-intro + .cu-group { border-top: 0; }
+.cu-group h2, .cu-lede { grid-column: 1; }
+.cu-cards { grid-column: 2; grid-row: 1 / span 2; }
+.cu-group h2 { position: sticky; top: 88px; }
+@media (max-width: 900px) { .cu-group { grid-template-columns: minmax(0, 1fr); } .cu-group h2, .cu-lede, .cu-cards { grid-column: 1; grid-row: auto; } .cu-group h2 { position: static; } }
+.cu-lede { margin: 0 0 18px; max-width: 62ch; font-size: 18px; color: var(--muted); }
+.cu-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 600px) { .cu-cards { grid-template-columns: minmax(0, 1fr); } }
+.member.cu-card { justify-items: start; text-align: left; gap: 6px; padding: 20px 22px 22px; }
+.member.cu-card .m-art { width: 110px; margin-bottom: 4px; }
+.member .cu-term { font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #000); }
+.member.cu-card strong { font-size: 22px; }
+.cu-rule { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
+.cu-life { margin: 0; font-size: 16px; color: var(--muted); }
+.member .cu-meet { margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font: 700 13px var(--font-ui); color: var(--ink); }
+.cu-end { display: grid; padding-block: clamp(80px, 8vw, 110px) clamp(48px, 6vw, 72px); border-top: 1px solid var(--line); }
+.cu-end .door { max-width: 560px; }
+.wrap > footer { margin-top: 0; }
