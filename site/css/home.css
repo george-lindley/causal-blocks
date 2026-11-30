@@ -119,20 +119,21 @@ html { overflow-x: clip; }
 .member.effect:is(:hover, .play) .m-art { animation: m-jump 0.5s cubic-bezier(.3, 0, .5, 1) infinite alternate; }
 .member.effect:is(:hover, .play) .a-marks { animation: e-marks 0.5s ease-out infinite alternate; }
 @keyframes e-marks { from { opacity: 0.2; transform: scale(0.7); } to { opacity: 1; transform: scale(1.25); } }
-/* Messenger Boy runs on the spot: his legs swap, the speed lines streak, the envelope flaps. */
+/* Messenger Boy runs on the spot: his legs swap, the speed lines streak, the envelope flaps (no bounce). */
 .m-art .a-legs { transform-origin: 119px 190px; }
 .m-art .a-env { transform-origin: 198px 140px; }
 .member.mediator:is(:hover, .play) .a-legs { animation: m-run 0.36s steps(1) infinite; }
 .member.mediator:is(:hover, .play) .a-speed { animation: m-speed 0.36s linear infinite; }
 .member.mediator:is(:hover, .play) .a-env { animation: m-flap 0.18s ease-in-out infinite alternate; }
-.member.mediator:is(:hover, .play) .m-art { animation: m-bob 0.18s ease-in-out infinite alternate; }
 @keyframes m-run { 50% { transform: scaleX(-1); } }
 @keyframes m-speed { from { transform: translateX(12px); opacity: 0.2; } to { transform: translateX(-10px); opacity: 1; } }
 @keyframes m-flap { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
-/* Baby Wobble shakes her rattle; her wobble lines jiggle. */
+/* Baby Wobble is noise: her whole body jiggles, the rattle shakes and the wobble lines jiggle. */
 .m-art .a-rattle { transform-origin: 140px 140px; }
 .member.wobble:is(:hover, .play) .a-rattle { animation: w-shake 0.14s ease-in-out infinite alternate; }
 .member.wobble:is(:hover, .play) .a-lines { animation: w-lines 0.1s linear infinite alternate; }
+.member.wobble:is(:hover, .play) .m-art { animation: w-body 0.12s linear infinite alternate; }
+@keyframes w-body { from { transform: translate(-2px, 1px) rotate(-3deg); } to { transform: translate(2px, -1px) rotate(3deg); } }
 @keyframes w-shake { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
 @keyframes w-lines { from { transform: translate(-2px, 1px); } to { transform: translate(2px, -1px); } }
 /* The Crowd nod along, each to their own beat. */
