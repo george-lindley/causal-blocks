@@ -3,10 +3,10 @@
    cream band, how to find out on the dotted board, the door to the game, the reading list open, and get in touch. */
 .wrap > section { margin-block: 0; }
 .wrap h3 { margin: 0 0 6px; font: 800 20px/1.15 var(--font-display); }
-.why-text p, .why-lede, .why-catch { max-width: 62ch; }
+.why-text p, .why-lede { max-width: 62ch; }
 .why-lede { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
 
-/* The opening: the title, and the headline a newspaper could print, Corey Lashun's (the homepage has the stage). */
+/* The opening: the title, and the headline a newspaper could print (Corey Lashun's: get a dog, live longer) (the homepage has the stage). */
 .why-intro { --band: #eef3f7; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; padding-block: clamp(40px, 6vw, 84px); }
 .why-intro h1 { margin: 0 0 16px; font: 800 clamp(32px, 4.4vw, 54px)/1.05 var(--font-display); text-wrap: balance; }
 .why-intro h1 span { display: block; color: var(--accent); }
@@ -26,12 +26,13 @@
   .paper-reporter { right: -14px; width: 84px; top: -52px; }
 }
 
-/* Two things going up together: the words, and the map that explains them. */
+/* Two things that go together: the words, and a map that sorts out the tangle. */
 .why-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; padding-block: clamp(40px, 6vw, 80px); }
 .why-board { margin: 0; justify-self: center; width: 100%; max-width: 560px; padding: 18px; background-color: #fff;
   background-image: radial-gradient(var(--grid) 1.1px, transparent 1.2px); background-size: 22px 22px;
   border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
 .why-board svg { display: block; width: 100%; height: auto; }
+.why-board figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
 @media (max-width: 860px) { .why-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* Who's really behind it: four cards across the whole width, like the family. */
