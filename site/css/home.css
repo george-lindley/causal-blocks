@@ -327,9 +327,14 @@ html { overflow-x: clip; }
 @media (max-width: 960px) { .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .skill-list { grid-template-columns: minmax(0, 1fr); } }
 
-/* The curriculum, in brief: a thin band, Munger's idea and a button; the cards are on curriculum.html. */
-.teaser { --band: #faf6ee; display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: center; justify-content: space-between; padding-block: clamp(28px, 4vw, 44px); }
+/* The curriculum, in brief: a thin band, the words and a button, with a few of the family either side (the Suspect and
+   the Effect on the left; Mr Confounder, Messenger Boy and the Doorman on the right); the cards are on curriculum.html. */
+.teaser { --band: #faf6ee; display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; gap: 18px 40px; align-items: center; padding-block: clamp(28px, 4vw, 44px); }
 .wrap > .teaser { margin-block: 0; }
-.teaser > div { flex: 1 1 520px; }
-.wrap .teaser h2 { margin-bottom: 6px; }
-.teaser p { margin: 0; font-size: 18px; max-width: 64ch; color: var(--muted); }
+.wrap .teaser h2 { margin-bottom: 6px; font-size: clamp(22px, 2.3vw, 30px); }
+.teaser p { margin: 0 0 18px; font-size: 18px; max-width: 64ch; color: var(--muted); }
+.teaser-cast { display: flex; align-items: flex-end; justify-content: center; }
+.teaser-cast img { flex: 1 1 0; min-width: 0; }
+.teaser-cast img { width: 100%; height: auto; }
+@media (max-width: 1100px) { .teaser { grid-template-columns: 160px minmax(0, 1fr); } .teaser-cast.right { display: none; } }
+@media (max-width: 760px) { .teaser { grid-template-columns: minmax(0, 1fr); } .teaser-cast.left { width: 170px; justify-self: center; } }
