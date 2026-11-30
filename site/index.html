@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="css/site.css?v=20261129d">
-<link rel="stylesheet" href="css/home.css?v=20261130za">
+<link rel="stylesheet" href="css/home.css?v=20261130zc">
 </head>
 <body>
 <div class="wrap">
@@ -44,14 +44,14 @@
     <div class="taste-text">
       <h2 id="taste-title">Ice cream sales and shark attacks rise together.</h2>
       <p><b>Is ice cream to blame?</b></p>
-      <p id="taste-task">Draw two arrows from <b>Hot weather</b>: one to each of the others. Drag from one box onto another.</p>
+      <div class="taste-try"><p class="taste-try-head">Try it yourself <span aria-hidden="true">→</span></p>
+        <p id="taste-task">Draw two arrows from <b>Hot weather</b>: one to each of the others. Drag from one box onto another.</p></div>
       <p class="taste-result" id="taste-result" aria-live="polite"></p>
       <button type="button" class="link-button" id="taste-reset">Start again</button>
     </div>
     <div class="taste-board">
       <svg id="taste" viewBox="0 0 400 300" role="img" aria-label="Ice cream sales, Shark attacks and Hot weather. Drag from one box onto another to draw an arrow."></svg>
       <p class="toast" id="taste-toast" role="status" hidden></p>
-      <p class="taste-try" aria-hidden="true"><b>Try it<span class="ty"> yourself</span>!</b> Drag from Hot weather</p>
     </div>
   </section>
 
