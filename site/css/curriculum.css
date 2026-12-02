@@ -32,27 +32,32 @@
 .cu-cards { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 900px) { .cu-group { grid-template-columns: minmax(0, 1fr); } .cu-group h2, .cu-lede, .cu-cards { grid-column: 1; grid-row: auto; } }
 .cu-lede { margin: 0 0 18px; max-width: 62ch; font-size: 18px; color: var(--muted); }
-.cu-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cu-cards { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 600px) { .cu-cards { grid-template-columns: minmax(0, 1fr); } }
-/* A card: the character big on the left, the words beside. */
-.member.cu-card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; row-gap: 4px; justify-items: start; align-content: start; text-align: left; padding: 18px 20px 20px 10px; }
+/* A card: the character on the left, the words beside. Kept small (2026-12-02), so the topic's tools, traps and paradoxes
+   below get the room. */
+.member.cu-card { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; justify-items: start; align-content: start; text-align: left; padding: 12px 14px 14px 8px; }
 .member.cu-card > :not(.m-art) { grid-column: 2; }
-.member.cu-card .m-art { grid-column: 1; grid-row: 1 / span 5; align-self: start; width: 150px; margin: -12px -16px 0 -22px; }
+.member.cu-card .m-art { grid-column: 1; grid-row: 1 / span 5; align-self: start; width: 100px; margin: -8px -12px 0 -14px; }
 .member .cu-term { font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #000); }
-.member.cu-card strong { font-size: 22px; }
-.cu-rule { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
-.cu-life { margin: 0; font-size: 16px; color: var(--muted); }
-.member .cu-meet { margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font: 700 13px var(--font-ui); color: var(--ink); }
+.member.cu-card strong { font-size: 18px; }
+.cu-rule { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.35; }
+.cu-life { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.member .cu-meet { margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); font: 700 13px var(--font-ui); color: var(--ink); }
 /* Under each topic's characters, the game's three other kinds of card (2026-12-02, as in the game's collection):
    the tools you use, the traps to watch for, the paradoxes with a name. */
-.cu-kinds { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 24px; }
+/* Beside the topic's heading: its characters (row 1), then these (row 2), with no gap between. */
+.cu-group:has(.cu-kinds) { grid-template-rows: auto 1fr; }
+.cu-group:has(.cu-kinds) > .cu-head { grid-row: 1 / span 2; }
+.cu-group:has(.cu-kinds) > .cu-cards { grid-row: 1; }
+.cu-kinds { grid-column: 2; grid-row: 2; align-self: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 24px; }
 .cu-kind h3 { margin: 0 0 6px; font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
 .cu-kind-tool h3 { color: #3d5a80; } .cu-kind-trap h3 { color: #b5651d; } .cu-kind-paradox h3 { color: #0f8b8d; }
 .cu-kind ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cu-kind li { font-size: 15px; line-height: 1.35; color: var(--muted); }
 .cu-kind li b { display: block; color: var(--ink); font-size: 16px; }
 .cu-where { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; background: var(--surface-2); font: 700 12px var(--font-ui); color: var(--ink); }
-@media (max-width: 900px) { .cu-kinds { grid-column: 1; padding-left: 64px; } }
+@media (max-width: 900px) { .cu-group:has(.cu-kinds) > :is(.cu-head, .cu-cards, .cu-kinds) { grid-row: auto; } .cu-kinds { grid-column: 1; padding-left: 64px; } }
 @media (max-width: 600px) { .cu-kinds { padding-left: 0; } }
 /* The end: the homepage's curriculum band (home.css .teaser), turned towards the game. */
 .wrap > .cu-end { margin-top: clamp(36px, 5vw, 56px); }
