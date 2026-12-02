@@ -43,6 +43,17 @@
 .cu-rule { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
 .cu-life { margin: 0; font-size: 16px; color: var(--muted); }
 .member .cu-meet { margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font: 700 13px var(--font-ui); color: var(--ink); }
+/* Under each topic's characters, the game's three other kinds of card (2026-12-02, as in the game's collection):
+   the tools you use, the traps to watch for, the paradoxes with a name. */
+.cu-kinds { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 24px; }
+.cu-kind h3 { margin: 0 0 6px; font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.cu-kind-tool h3 { color: #3d5a80; } .cu-kind-trap h3 { color: #b5651d; } .cu-kind-paradox h3 { color: #0f8b8d; }
+.cu-kind ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cu-kind li { font-size: 15px; line-height: 1.35; color: var(--muted); }
+.cu-kind li b { display: block; color: var(--ink); font-size: 16px; }
+.cu-where { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; background: var(--surface-2); font: 700 12px var(--font-ui); color: var(--ink); }
+@media (max-width: 900px) { .cu-kinds { grid-column: 1; padding-left: 64px; } }
+@media (max-width: 600px) { .cu-kinds { padding-left: 0; } }
 /* The end: the homepage's curriculum band (home.css .teaser), turned towards the game. */
 .wrap > .cu-end { margin-top: clamp(36px, 5vw, 56px); }
 .wrap > footer { margin-top: 0; }
