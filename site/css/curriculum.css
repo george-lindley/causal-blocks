@@ -34,7 +34,7 @@
 .cu-lede { margin: 0 0 18px; max-width: 62ch; font-size: 18px; color: var(--muted); }
 .cu-cards { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 600px) { .cu-cards { grid-template-columns: minmax(0, 1fr); } }
-/* A card: the character on the left, the words beside. Kept small (2026-12-02), so the topic's tools, traps and paradoxes
+/* A card: the character on the left, the words beside. Kept small (2026-12-02), so the section's tools, traps and paradoxes
    below get the room. */
 .member.cu-card { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; justify-items: start; align-content: start; text-align: left; padding: 12px 14px 14px 8px; }
 .member.cu-card > :not(.m-art) { grid-column: 2; }
@@ -44,9 +44,9 @@
 .cu-rule { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.35; }
 .cu-life { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .member .cu-meet { margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); font: 700 13px var(--font-ui); color: var(--ink); }
-/* Under each topic's characters, the game's three other kinds of card (2026-12-02, as in the game's collection):
+/* Under each section's characters (the building blocks), the game's three other kinds of card (2026-12-02, as in the game's collection):
    the tools you use, the traps to watch for, the paradoxes with a name. */
-/* Beside the topic's heading: its characters (row 1), then these (row 2), with no gap between. */
+/* Beside the section's heading: its characters (row 1), then these (row 2), with no gap between. */
 .cu-group:has(.cu-kinds) { grid-template-rows: auto 1fr; }
 .cu-group:has(.cu-kinds) > .cu-head { grid-row: 1 / span 2; }
 .cu-group:has(.cu-kinds) > .cu-cards { grid-row: 1; }
@@ -62,3 +62,14 @@
 /* The end: the homepage's curriculum band (home.css .teaser), turned towards the game. */
 .wrap > .cu-end { margin-top: clamp(36px, 5vw, 56px); }
 .wrap > footer { margin-top: 0; }
+
+/* Over each section's characters: they're the building blocks; the tools, traps and paradoxes below hang off them. */
+.cu-blocks { grid-column: 2; grid-row: 1; margin: 0 0 8px; font: 800 13px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cu-group:has(.cu-blocks) { grid-template-rows: auto auto 1fr; }
+.cu-group:has(.cu-blocks) > .cu-head { grid-row: 1 / span 3; }
+.cu-group:has(.cu-blocks) > .cu-cards { grid-row: 2; }
+.cu-group:has(.cu-blocks) > .cu-kinds { grid-row: 3; }
+@media (max-width: 900px) { .cu-blocks { grid-column: 1; grid-row: auto !important; padding-left: 64px; } .cu-group:has(.cu-blocks) > * { grid-row: auto !important; } }
+@media (max-width: 600px) { .cu-blocks { padding-left: 0; } }
+/* Otto and the Crowd: other worlds, a later add-on (George, 2026-12-02). Shown, quietly. */
+.cu-later { opacity: 0.6; }
