@@ -47,7 +47,8 @@ html { overflow-x: clip; }
 .hero-scene img, .hero-scene svg { position: absolute; bottom: 12px; height: auto; }
 .hero-scene svg { aspect-ratio: 240 / 260; overflow: visible; }
 .hero-scene .eye-p { transition: transform 0.12s ease-out; }
-.hero-scene .hero-shadow { left: 72%; bottom: -5%; width: auto; height: 98%; transform-origin: 50% 100%; transform: translateX(-50%) skewX(-4deg); opacity: 0.55; filter: blur(0.7px); }
+/* A cast shadow: its feet on the ground line, opening out up the wall from there (perspective, top towards us), so it never floats (George, 2026-12-03). The silhouette's feet end 39/260 up from its foot. */
+.hero-scene .hero-shadow { left: 72%; bottom: calc(-98% * 39 / 260); width: auto; height: 98%; transform-origin: 50% 85%; transform: translateX(-50%) perspective(500px) rotateX(-48deg); opacity: 0.55; filter: blur(0.7px); }
 .hero-scene .hero-cause, .hero-scene .hero-effect { width: auto; height: 50%; bottom: -6.4%; }
 .hero-scene .hero-cause { right: 32%; }
 .hero-scene .hero-effect { left: 76%; }
