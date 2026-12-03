@@ -419,3 +419,14 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 
 /* Dela Gothic One has one weight: never let the browser fake a bolder one. */
 html { font-synthesis: none; }
 .node .shade, .node .shine { pointer-events: none; }
+
+/* Phones: the header stays two short rows at most: the name, then the links on ONE line (smaller, and it can scroll
+   sideways rather than wrap to a third row). George, 2026-12-03. */
+@media (max-width: 520px) {
+  .top { padding-block: 10px 6px; gap: 6px; }
+  .brand { font-size: 22px; gap: 8px; }
+  .brand-logo { width: 36px; height: 36px; margin-top: -4px; }
+  .top nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0; font-size: 13px; max-width: 100%; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { padding: 6px 7px; }
+}

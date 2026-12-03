@@ -349,3 +349,5 @@ html { overflow-x: clip; }
 /* The homepage's: the twelve as plain blocks, stacked by what they teach. */
 .teaser-blocks { position: absolute; right: max(16px, (100vw - var(--page)) / 2 + 24px); top: 50%; transform: translateY(-50%); width: 340px; height: auto; }
 @media (max-width: 1100px) { .teaser-blocks { display: none; } }
+/* Phones: less empty wall above Mr Confounder's shadow. */
+@media (max-width: 520px) { .hero-scene { height: calc(180px + var(--top-h, 0px)); } }
