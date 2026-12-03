@@ -100,3 +100,17 @@
 .cu-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
 .cu-sketch { display: block; justify-self: end; width: 100%; max-width: 360px; height: auto; }
 @media (max-width: 860px) { .cu-intro { grid-template-columns: minmax(0, 1fr); } .cu-sketch { display: none; } }
+
+/* The header, as on the other pages (home.css): full width, logo and nav at the page's edges, sticky, frosts on scroll */
+html { overflow-x: clip; }
+.wrap { --gutter: max(20px, 4vw); }
+.top { position: sticky; top: 0; z-index: 20; margin-inline: calc(50% - 50vw);
+  padding-inline: var(--gutter); background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid transparent; }
+@supports (animation-timeline: scroll()) {
+  .top { animation: top-frost linear both; animation-timeline: scroll(); animation-range: 0 120px; }
+  @keyframes top-frost {
+    from { background: rgba(255, 255, 255, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    to { border-bottom-color: var(--line); }
+  }
+}
