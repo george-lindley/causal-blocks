@@ -149,3 +149,23 @@ html { overflow-x: clip; }
 .m-you { margin: 0 0 8px; font-size: 22px; line-height: 1.2; color: var(--ink); }
 .m-you span { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .b-meet .m-banner p { color: var(--muted); }
+/* Where you'll meet it: the real cases behind the table. */
+.b-where { --band: #eef3f7; padding-block: clamp(28px, 4vw, 44px); margin-top: 8px; }
+.b-where .w-head p { max-width: 62ch; color: var(--muted); }
+.w-cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.w-case { display: flex; flex-direction: column; padding: 18px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+.w-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; font: 700 12px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.w-track { padding: 2px 8px; border-radius: 999px; color: #fff; letter-spacing: 0.04em; }
+.w-case h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.2; }
+.w-line { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
+.w-learn { margin: auto 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.w-learn li { padding: 3px 10px; border-radius: 999px; background: #fdf0e3; color: #b35a12; font: 700 13px var(--font-ui); }
+@media (min-width: 821px) { .b-where > .w-head, .b-where > .w-cases { width: min(calc(100vw - 64px), 1600px); position: relative; left: 50%; transform: translateX(-50%); } }
+@media (max-width: 1060px) { .w-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .w-cases { grid-template-columns: minmax(0, 1fr); } }
+.w-where { flex-direction: column; align-items: flex-start; }
+.w-track { font-size: 11px; }
+.w-learn li.k-char { background: #eceff2; color: #46505b; }
+.w-learn li.k-tool { background: #dcf3ef; color: #0b7a6c; }
+.w-learn li.k-trap { background: #fde4e4; color: #c22a2a; }
+.w-learn li.k-para { background: #fdf0d5; color: #9a6a00; }
