@@ -115,3 +115,16 @@ html { overflow-x: clip; }
     to { border-bottom-color: var(--line); }
   }
 }
+/* Meet the experts: Corey and Noah, picture and bio side by side. */
+.b-meet { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.b-meet .m-head p { max-width: 62ch; }
+.m-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
+.m-person { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px; border: 2px solid var(--ink, #1f2933); border-radius: 16px; background: #fff; }
+.m-person img { width: 120px; height: auto; display: block; }
+.m-person h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; }
+.m-person h3 span { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted, #5b6673); font-weight: 700; }
+.m-person p { margin: 0 0 10px; }
+.m-person .m-how { margin: 0; }
+.m-person .m-how b { display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9731f; }
+.b-meet .m-play { justify-self: start; }
+@media (max-width: 820px) { .m-people { grid-template-columns: minmax(0, 1fr); } .m-person { grid-template-columns: 88px minmax(0, 1fr); padding: 16px; } .m-person img { width: 88px; } }
