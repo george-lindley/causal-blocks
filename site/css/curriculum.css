@@ -128,3 +128,8 @@ html { overflow-x: clip; }
 .m-person .m-how b { display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9731f; }
 .b-meet .m-play { justify-self: start; }
 @media (max-width: 820px) { .m-people { grid-template-columns: minmax(0, 1fr); } .m-person { grid-template-columns: 88px minmax(0, 1fr); padding: 16px; } .m-person img { width: 88px; } }
+.m-person { align-items: center; }
+.m-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 22px; border-radius: 16px; background: var(--ink, #1f2933); color: #fff; }
+.b-meet .m-banner p { margin: 0; font-size: 20px; color: #fff; }
+.m-banner b { color: #ffb366; }
+.m-banner .m-play { background: #fff; color: var(--ink, #1f2933); }
