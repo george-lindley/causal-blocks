@@ -145,7 +145,6 @@ html { overflow-x: clip; }
 .b-meet .m-banner p { color: var(--ink); }
 .m-banner b { color: #d9731f; }
 .m-banner .m-play { background: var(--ink); color: #fff; }
-@media (min-width: 821px) { .b-meet > .m-head, .b-meet > .m-people { width: min(calc(100vw - 64px), 1600px); position: relative; left: 50%; transform: translateX(-50%); } }
 .m-you { margin: 0 0 8px; font-size: 22px; line-height: 1.2; color: var(--ink); }
 .m-you span { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .b-meet .m-banner p { color: var(--muted); }
