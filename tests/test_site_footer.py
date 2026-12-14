@@ -7,7 +7,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 PAGES = {"index": "home", "why": "why", "teaching": "teaching", "about": "about"}
-BIO = ("Causal Blocks is made by George Lindley, who has worked in education for over a decade. Once a month he writes "
+BIO = ("Causal Blocks is made by George Lindley. Once a month he writes "
        "up one claim about AI and education, checked against the evidence. Sign up to hear more.")
 
 
