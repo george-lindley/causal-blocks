@@ -45,12 +45,25 @@ def test_the_list_matches_the_games_data():
 
 def test_the_page_is_ideas_everywhere():
     assert "<title>Ideas · Causal Blocks</title>" in PAGE and '<link rel="canonical" href="https://causalblocks.com/ideas.html">' in PAGE
-    assert '<a href="ideas.html" aria-current="page">Ideas</a>' in PAGE
     for f in SITE.glob("*.html"):
         html = f.read_text()
         assert ">Curriculum<" not in html and "See the curriculum" not in html, f.name
         if f.name != "curriculum.html":
             assert 'href="curriculum.html"' not in html, f.name
+
+
+def test_ideas_and_see_the_ideas_go_to_the_games_learn_page():
+    """George, 2026-12-14: play.causalblocks.com/learn/ is THE ideas page, so every Ideas link (nav, footer) and every
+    See the ideas goes there; site/ideas.html stays until George decides where its other sections go."""
+    learn = "https://play.causalblocks.com/learn/"
+    for f in SITE.glob("*.html"):
+        if f.name == "curriculum.html":
+            continue
+        html = f.read_text()
+        assert html.count(f'<a href="{learn}">Ideas</a>') == 2, f.name
+        assert 'href="ideas.html"' not in html, f.name
+        for a in re.findall(r'<a [^>]*>See the ideas', html):
+            assert f'href="{learn}"' in a, f.name
 
 
 def test_the_old_address_sends_you_to_ideas():
