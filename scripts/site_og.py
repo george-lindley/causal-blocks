@@ -2,10 +2,12 @@
 house style, the family along the bottom, causalblocks.com. The game's own (one per level) come from the game repo's
 scripts/og_images.py; this borrows its look and the line-up drawing.
 
-    python scripts/site_og.py
+    python scripts/site_og.py            # all of them
+    python scripts/site_og.py ideas      # just these pages
 
 Needs Playwright for Python (with Chromium) and the internet (the fonts come from Google Fonts)."""
 
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -16,7 +18,7 @@ INK = "#1f2933"
 PAGES = {
     "home": ("Correlation?", "Find out who's really behind it."),
     "why": ("Correlation isn't causation.", "So what is?"),
-    "curriculum": ("The curriculum.", "What school leaves out."),
+    "ideas": ("The ideas.", "What school leaves out."),
     "teaching": ("Causality in school.", "The case for teaching it."),
 }
 LOGO = "".join(f'<rect x="{x}" y="{y}" width="26" height="26" rx="6" fill="{c}" stroke="{INK}" stroke-width="2.6"/>'
@@ -47,6 +49,8 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1200, "height": 630})
     for name, (top, bottom) in PAGES.items():
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         pg.set_content(page(top, bottom), wait_until="networkidle")
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(OUT / f"{name}.png"))

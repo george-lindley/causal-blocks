@@ -185,13 +185,18 @@ site/           causalblocks.com: static pages, no server
   js/datasets/       the worksheets: maps, story and licence, one module each
   js/results.js     worked-out answers for every set of frozen blocks (no data on the site)
   data/worksheets/  those answers, one JSON per worksheet (scripts/precompute_worksheets.mjs)
+  ideas.html        the Ideas page: every idea in the game, each linking to its page on play.causalblocks.com/learn/
+                    (curriculum.html, its old address, sends you there)
 scripts/
+  ideas_list.mjs          the Ideas page's list, from the game repo's data. When an idea's words change in the game:
+                          pull ~/causal-blocks-game, then `node scripts/ideas_list.mjs` (`--check` to see if it's
+                          out of date; `CB_GAME=<path>` to read another checkout)
   build_demo_data.py      the towns variables (shared by the towns worksheet)
   precompute_worksheets.mjs  worksheet answers from private CSVs (see LICENCES.md)
   build_essay_figures.py  the essay's charts, from the data
 essay/          the write-up, and its figures
 docs/dowhy-reference.md
-tests/          54 tests, including the site against DoWhy
+tests/          the site against DoWhy, and the Ideas page against its list
 ```
 
 ## On the design
