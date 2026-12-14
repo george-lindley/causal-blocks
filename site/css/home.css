@@ -61,15 +61,18 @@ html { overflow-x: clip; }
   .hero-scene .hero-effect { left: 57%; }
   .hero-copy { position: static; transform: none; width: auto; padding: 22px 18px 28px; justify-items: center; text-align: center; }
 }
+/* No dark buttons (George, 2026-12-14): the way on is the game's idea-page Start, an orange pill with an ink edge and
+   a small ink shadow, ink text; a secondary action is a thin outline pill. */
 .big-button {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 30px; border-radius: 16px;
-  background: var(--ink); color: #fff; text-decoration: none;
-  font: 800 22px/1 var(--font-display);
-  box-shadow: 0 6px 20px rgba(31, 41, 51, 0.18); transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box;
+  padding: 12px 30px; border: 2.5px solid var(--ink); border-radius: 999px; background: #ff8a1f; color: var(--ink); box-shadow: 0 4px 0 var(--ink); text-decoration: none;
+  font: 800 22px/1 var(--font-display); transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
 }
-.big-button:hover { background: var(--accent); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(217, 115, 31, 0.28); }
-.big-button:active { transform: translateY(1px); }
+.big-button:hover, .big-button:focus-visible { background: #ffa04a; color: var(--ink); }
+.big-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.big-button.secondary { min-height: 48px; padding: 10px 24px; border-width: 2px; background: #fff; box-shadow: none; font-size: 19px; }
+.big-button.secondary:hover, .big-button.secondary:focus-visible { border-color: var(--accent); color: var(--accent); background: #fff; }
+.big-button.secondary:active { transform: none; }
 
 /* The taste: one small puzzle to solve on the page */
 /* On the game's own dotted board, the page's whole width. */
@@ -218,7 +221,7 @@ html { overflow-x: clip; }
 .door { position: relative; display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 18px; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .door:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(31, 41, 51, 0.1); border-color: #d3d9df; }
 .door-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2); font-size: 26px; }
-.door.play .door-icon { background: var(--ink); color: #fff; }
+.door.play .door-icon { background: #ff8a1f; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }   /* the Play card's ▶: orange, never dark */
 .door strong { font: 800 26px/1.1 var(--font-display); }
 .door span:last-child { color: var(--muted); }
 /* A character peeking over each door's top edge, as blocks peek on the game's board: the top of them shows. */
@@ -235,8 +238,6 @@ html { overflow-x: clip; }
 .kids-kicker { margin: 0 0 6px; font: 800 14px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--warn); }
 .wrap .kids h2 { font-size: clamp(34px, 5vw, 56px); margin-bottom: 12px; }
 .kids-text p:not(.kids-kicker) { margin: 0 0 20px; font-size: 19px; max-width: 46ch; }
-.kids-button { background: var(--role-treatment); color: var(--ink); }
-.kids-button:hover { background: var(--ink); color: #fff; }
 /* The kids' own first puzzle, in the kids' game's ink: Biscuit and the post. */
 .kids-cast { display: flex; justify-content: center; min-width: 0; text-decoration: none; color: inherit; }
 /* A retro handheld: a cream shell, a dark bezel round the screen, a cross pad, two round buttons and a
