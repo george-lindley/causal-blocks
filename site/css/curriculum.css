@@ -157,3 +157,6 @@ html { overflow-x: clip; }
 .w-case { margin: 0; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; font-size: 14px; line-height: 1.4; }
 .w-case b { display: block; margin-bottom: 3px; font: 700 11px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 1060px) { .w-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .w-track { margin-top: 0; } .w-cases { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+
+/* A free course by one named person (George, 2026-12-14). */
+.cu-free { margin: 12px 0 0; font: 700 17px var(--font-ui); color: var(--ink); }
