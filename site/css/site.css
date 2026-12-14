@@ -433,3 +433,37 @@ html { font-synthesis: none; }
   .top nav a { padding: 6px 3px; }   /* five links (About joined, 2026-12-14): all in view from 375px wide */
   .top nav a.nav-play { margin-right: 3px; padding: 4px 9px; }   /* the orange pill, still 44px tall */
 }
+
+/* The footer on every page (George, 2026-12-14): the game's idea-page maker footer, matched exactly (the game repo's
+   css/learn.css .lp-maker-row and css/signup.css .cb-signup): the photo and one text block on the left, the email
+   signup on the right (posted by js/signup.js), stacked on a phone; then the site's links in one slim row. /about
+   has only the signup half (its page is the bio). */
+.site-foot { margin-top: 48px; padding: 22px 0 40px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.site-foot p { margin: 0; max-width: none; }
+.lp-maker-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 40px; align-items: center; padding-top: 10px; }
+.lp-maker-row.lp-signup-only { grid-template-columns: minmax(0, 560px); }
+.lp-maker { display: flex; align-items: flex-start; gap: 14px; }
+.lp-maker img { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; background: #fff3e6; }
+.lp-maker p { max-width: none; margin: 0; color: #39434f; }
+.lp-maker a { color: var(--ink); font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+.cb-signup { margin: 14px 0 0; padding: 14px 0 0; border-top: 1.5px solid #e3e6ea; text-align: left; font: inherit; }
+.cb-su-say { margin: 0 0 2px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.cb-su-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.cb-su-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cb-su-row input { flex: 1 1 200px; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; }
+.cb-su-row input:focus-visible { outline: 3px solid #1e90ff; outline-offset: 2px; }
+.cb-su-go { flex: 0 0 auto; min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; }
+.cb-su-go:hover { background: #fff3e6; }
+.cb-su-go:disabled { opacity: 0.6; cursor: wait; }
+.site-foot .cb-su-small { margin: 6px 0 0; font-size: 13px; color: #5b6670; }
+.site-foot .cb-su-msg { margin: 4px 0 0; font-size: 14px; }
+.cb-su-msg:empty { display: none; }
+.cb-su-done { font-weight: 700; color: var(--ink); }
+.cb-su-quiet { margin: 0; padding: 0; border: 0; }
+.cb-su-quiet .cb-su-say { font-weight: 500; }
+.cb-su-quiet .cb-su-row input, .cb-su-quiet .cb-su-go { border-width: 1.5px; border-color: #9aa5b1; }
+.cb-su-quiet .cb-su-row input:focus { border-color: var(--ink); }
+.site-foot .cb-su-promise { margin: 0 0 8px; line-height: 1.4; }
+.site-foot .foot-links { margin: 26px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.site-foot .foot-small { font-size: 13px; }
+@media (max-width: 760px) { .site-foot { padding: 20px 0 32px; } .lp-maker-row { grid-template-columns: minmax(0, 1fr); } }
