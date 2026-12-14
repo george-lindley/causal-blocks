@@ -3,7 +3,7 @@ house style, the family along the bottom, causalblocks.com. The game's own (one 
 scripts/og_images.py; this borrows its look and the line-up drawing.
 
     python scripts/site_og.py            # all of them
-    python scripts/site_og.py ideas      # just these pages
+    python scripts/site_og.py why       # just these pages
 
 Needs Playwright for Python (with Chromium) and the internet (the fonts come from Google Fonts)."""
 
@@ -18,7 +18,6 @@ INK = "#1f2933"
 PAGES = {
     "home": ("Correlation?", "Find out who's really behind it."),
     "why": ("Correlation isn't causation.", "So what is?"),
-    "ideas": ("The ideas.", "What school leaves out."),
     "teaching": ("Causality in school.", "The case for teaching it."),
 }
 LOGO = "".join(f'<rect x="{x}" y="{y}" width="26" height="26" rx="6" fill="{c}" stroke="{INK}" stroke-width="2.6"/>'
