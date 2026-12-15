@@ -239,7 +239,7 @@ points at scale when the answer is money.
 Causal Blocks is made by George Lindley. If you teach statistics, analytics or
 data science and would like to use it, have a dataset that would make a good
 lesson, or want to collaborate, email
-george.j.lindley+causalblocks@gmail.com or find me on
+hi@georgelindley.com or find me on
 [LinkedIn](https://www.linkedin.com/in/georgelindley/). Bugs and suggestions
 are welcome as [GitHub issues](https://github.com/george-lindley/causal-blocks/issues).
 

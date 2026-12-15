@@ -12,7 +12,7 @@ readme = "README.md"
 # DoWhy cannot parse a DOT string at all. 3.11 is the real floor.
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "George Lindley", email = "george.j.lindley@gmail.com" }]
+authors = [{ name = "George Lindley", email = "hi@georgelindley.com" }]
 dependencies = [
     "pandas>=2.0",
     "numpy>=1.24",
